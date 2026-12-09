@@ -298,6 +298,136 @@ document.getElementById('vendorWorkspaceOpen').addEventListener('click',()=>{if(
     document.body.insertAdjacentHTML("beforeend",legalHtml); const extraLegalHtml="<dialog class=\"legal-dialog\" id=\"noticeDialog\" aria-labelledby=\"noticeTitle\"><div class=\"modal-head\"><h2 id=\"noticeTitle\">Mentions légales — projet pédagogique</h2><button class=\"close\" data-policy-close=\"noticeDialog\" aria-label=\"Fermer\">×</button></div><p class=\"kyc-note\">Brouillon à compléter et à faire valider avant une mise en service réelle.</p><h3>Éditeur du service</h3><p>Maplenou est une maquette universitaire consacrée à la promotion des produits locaux au Togo. Le nom légal de l’éditeur, son adresse, ses contacts et son numéro d’immatriculation ne sont pas renseignés dans cette démonstration et devront être ajoutés avant toute exploitation.</p><h3>Hébergement et responsabilité</h3><p>Les coordonnées de l’hébergeur, les modalités de modération, de réclamation et de retrait d’annonce devront être précisées avant publication commerciale. Les annonces et vendeurs du catalogue de démonstration sont fictifs.</p><p>Les CGU/CGV et la politique de confidentialité sont des projets de travail, pas des avis juridiques ni une attestation de conformité.</p></dialog><dialog class=\"legal-dialog\" id=\"criteriaDialog\" aria-labelledby=\"criteriaTitle\"><div class=\"modal-head\"><h2 id=\"criteriaTitle\">Critères de vérification des vendeurs</h2><button class=\"close\" data-policy-close=\"criteriaDialog\" aria-label=\"Fermer\">×</button></div><p class=\"kyc-note\">Contrôle manuel simulé par l’administrateur : aucun registre public n’est interrogé automatiquement.</p><h3>Vendeur</h3><ul><li>Identité et coordonnées cohérentes, avec confirmation du contact.</li><li>Numéros CFE et NIF déclarés, à contrôler auprès des organismes compétents avant une vraie certification.</li><li>Activité, localité et origine locale décrites de façon cohérente ; signalements examinés par l’administrateur.</li></ul><h3>Produit et qualité</h3><ul><li>Origine et matière première précisées, avec producteur ou coopérative identifiés.</li><li>Disponibilité et description conformes à l’annonce.</li><li>Référence de certificat ATN ou pièces sanitaires examinées lorsqu’elles s’appliquent ; une saisie déclarative n’est pas une validation.</li></ul><p>Les badges « Vendeur vérifié » et « Made in Togo » sont des repères de la maquette. Ils ne remplacent ni une certification officielle, ni une autorisation sanitaire ou commerciale.</p><p><a href=\"https://service-public.gouv.tg/\" target=\"_blank\" rel=\"noopener\">Démarches CFE sur service-public.gouv.tg</a> · <a href=\"https://togotax.otr.tg/\" target=\"_blank\" rel=\"noopener\">Portail NIF de l’OTR</a></p></dialog>"; document.body.insertAdjacentHTML("beforeend",extraLegalHtml); document.querySelectorAll("[data-policy-open]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.policyOpen==="notice"?"noticeDialog":"criteriaDialog").showModal()})}); document.querySelectorAll("[data-policy-close]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.policyClose).close()})}); document.querySelectorAll('[data-legal-open="privacy"]').forEach(function(b){b.textContent="Protection des données personnelles"}); const localityStyle=document.createElement("style");localityStyle.textContent=".seller-location{font-size:12px;font-weight:700;color:#38664d;margin:5px 0}.geo-filters select{min-width:170px}.seller-login-quick{white-space:nowrap;font-size:12px;padding:9px 11px}#sellerLoginDialog{width:min(560px,calc(100% - 28px));max-height:90vh;border:0;border-radius:18px;padding:22px;background:#fffdf8;color:#24372d;box-shadow:0 20px 80px #132c2255}#sellerLoginDialog::backdrop{background:#0b211bc4}#sellerLoginDialog .form{max-height:76vh;overflow:auto}";document.head.appendChild(localityStyle);
     document.querySelectorAll("[data-legal-open]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.legalOpen==="terms"?"termsDialog":"privacyDialog").showModal()})});
     document.querySelectorAll("[data-legal-close]").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.legalClose).close()})});
+    const designRefresh = document.createElement("style");
+    designRefresh.id = "maplenou-design-refresh";
+    designRefresh.textContent = `
+      :root{--forest:#124b37;--forest2:#0a3427;--cream:#f3f5ef;--paper:#fffefa;--ink:#1b3026;--muted:#627168;--line:#e3e8df;--orange:#db7651;--shadow:0 18px 46px rgba(15,58,39,.12)}
+      html{scroll-padding-top:92px}
+      body{font-size:16px}
+      .head-in{gap:22px}
+      .nav{gap:20px}
+      .nav a{font-size:14px}
+      .seller-login-quick{min-height:42px;padding:0 15px;border-radius:999px}
+      .hero-in{min-height:550px;gap:52px}
+      .hero h1{font-size:clamp(48px,5.4vw,74px);line-height:1.02;max-width:680px}
+      .hero p{font-size:17px;line-height:1.65}
+      .eyebrow,.section-kicker{font-size:12px}
+      .hero-visual{height:430px;border:1px solid #ffffff2b;border-radius:30px;box-shadow:0 30px 74px #061d155c}
+      .hero-photo{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+      .hero-visual:hover .hero-photo{transform:scale(1.035)}
+      .float-card{font-size:13px;padding:14px 17px;border:1px solid #ffffff90}
+      .float-card b{font-size:14px}
+      .trust-in{padding:25px 0}
+      .trust-item b{font-size:14px}
+      .trust-item small{font-size:12px;line-height:1.45}
+      .section{padding:82px 0}
+      .section-head{margin-bottom:30px}
+      .section-desc{font-size:15px;line-height:1.6;max-width:490px}
+      .categories{gap:17px}
+      .category{min-height:190px;padding:16px;border-radius:20px;box-shadow:0 4px 18px rgba(20,53,37,.035);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .25s}
+      .category-illustration{height:100px;border-radius:15px}
+      .category b{font-size:15px}
+      .category small{font-size:13px}
+      .market{background:linear-gradient(180deg,#fffefa 0%,#f7f8f3 100%);padding:78px 0 88px}
+      .market .section-head{margin-bottom:26px}
+      .filter,.sort{font-size:14px;min-height:42px}
+      .filter{padding:9px 17px}
+      .sort{padding:9px 14px}
+      .product-grid{gap:20px}
+      .product-card{border-radius:20px;box-shadow:0 5px 20px rgba(17,53,36,.045);transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .25s}
+      .product-card:hover{transform:translateY(-7px);box-shadow:0 22px 42px rgba(17,53,36,.14);border-color:#c4d3c1}
+      .product-art{height:215px}
+      .badge{font-size:12px;padding:7px 10px}
+      .favorite{width:38px;height:38px;font-size:19px;box-shadow:0 3px 12px #173d2d25}
+      .product-info{padding:17px 17px 18px}
+      .product-type{font-size:11px;letter-spacing:.1em}
+      .product-info h3{font-size:19px;line-height:1.25;margin:7px 0}
+      .seller,.seller-location{font-size:13px}
+      .product-desc{font-size:14px;line-height:1.5;min-height:42px}
+      .product-trace{font-size:13px;line-height:1.5}
+      .stock-state{font-size:13px}
+      .product-bottom{margin-top:15px;padding-top:13px}
+      .price{font-size:17px}
+      .price small{font-size:12px}
+      .add{width:40px;height:40px;font-size:22px;transition:transform .25s,background .25s}
+      .add:hover{transform:rotate(90deg) scale(1.06);background:var(--orange)}
+      .contact-actions .mini-action,.report-link{font-size:13px}
+      .seller-panel{background:linear-gradient(118deg,#103e2e 0%,#1b6446 100%);border:1px solid #2c7657;border-radius:28px;padding:42px 44px;box-shadow:0 24px 55px #123f2b24}
+      .seller-panel h2{font-size:clamp(31px,3vw,42px);color:#fffdf4}
+      .seller-panel p{font-size:16px;line-height:1.65;color:#e1eadf}
+      .seller-panel:after{content:"✳";color:#ffffff0d;right:5%;top:-74px;font-size:245px}
+      .seller-actions{position:relative;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+      .seller-panel .btn{min-height:49px;padding:0 20px}
+      .seller-panel .btn:not(.light){background:#e6bc67;border-color:#e6bc67;color:#183b2d}
+      .seller-panel .btn:not(.light):hover{background:#f0cc7d;box-shadow:0 10px 28px #041b1233}
+      .seller-panel .btn.light{background:#ffffff12;color:#fff;border-color:#ffffff65}
+      .seller-panel .btn.light:hover{background:#ffffff20}
+      .step{padding:24px;border-radius:19px;transition:transform .3s,box-shadow .3s}
+      .step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+      .step h3{font-size:20px}
+      .step p{font-size:14px;line-height:1.6}
+      .footer{padding-top:50px}
+      .footer p,.footer-links a{font-size:13px;line-height:1.6}
+      .footer h4{font-size:13px}
+      .footer-button{font-size:13px}
+      .footer-bottom{font-size:11px}
+      .demo-caption{background:#edf2e7;border-color:#dce5d8;border-radius:14px;font-size:13px;line-height:1.55}
+      .territory-band{background:#edf1e6;border-top:1px solid #e0e7d9;border-bottom:1px solid #e0e7d9;padding:20px 0}
+      .territory-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+      .territory-title{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:#627a5d}
+      .territory-list{display:flex;gap:9px;flex-wrap:wrap}
+      .territory-list span{border:1px solid #ced9c8;background:#fbfcf8;border-radius:999px;padding:7px 13px;color:#28593f;font-size:13px;font-weight:750}
+      .maplenou-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--reveal-order,0)*70ms)}
+      .maplenou-reveal.is-visible{opacity:1;transform:translateY(0)}
+      @media(max-width:1100px) and (min-width:761px){
+        .head-in{height:72px;gap:13px}.brand{min-width:170px}.search{width:clamp(145px,20vw,200px)}
+        .nav{display:none;position:absolute;top:100%;left:max(24px,calc((100% - 1180px)/2));right:max(24px,calc((100% - 1180px)/2));padding:17px 20px;background:#fffefa;border:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 18px 35px #102c2018;grid-template-columns:repeat(4,1fr)}
+        .nav.open{display:grid}.nav a{padding:10px 8px}.menu-toggle{display:grid;place-items:center}.head-actions .sell-short{display:none}
+        .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      }
+      @media(max-width:760px){
+        .hero-in{padding:45px 0 28px;gap:4px}.hero h1{font-size:clamp(43px,11vw,62px);letter-spacing:-1.8px}.hero p{font-size:16px}
+        .section{padding:60px 0}.section-head{gap:12px}.section h2{font-size:clamp(31px,8vw,38px)}.section-desc{font-size:14px}
+        .category{min-height:175px}.category-illustration{height:88px}.market{padding:60px 0 66px}
+        .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{height:auto;aspect-ratio:1.05}
+        .product-info{padding:13px}.product-info h3{font-size:16px}.product-desc{font-size:13px;min-height:38px}
+        .seller-panel{padding:29px 22px;border-radius:22px}.seller-panel h2{font-size:31px}.seller-panel p{font-size:14px}.seller-actions{align-items:stretch}.seller-actions .btn{width:100%}
+        .territory-in{align-items:flex-start;flex-direction:column}.territory-list{gap:7px}.territory-list span{font-size:12px;padding:6px 10px}
+        .nav-seller-login{grid-column:1/-1;width:100%;justify-content:center;margin-top:7px}
+      }
+      @media(max-width:420px){.trust-item b{font-size:13px}.trust-item small{font-size:11px}.product-grid{gap:9px}.badge{font-size:10px}.product-info{padding:11px}.product-info h3{font-size:15px}.seller,.seller-location{font-size:11px}.price{font-size:14px}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.maplenou-reveal{opacity:1;transform:none}}
+    `;
+    document.head.appendChild(designRefresh);
+    const marketKicker=document.querySelector("#marche .section-kicker");
+    if(marketKicker) marketKicker.textContent="LE MARCHÉ LOCAL";
+    const marketIntro=document.querySelector("#marche .section-desc");
+    if(marketIntro) marketIntro.textContent="Des produits du terroir et des créations façonnées au Togo.";
+    const catalogNote=document.querySelector("#marche .demo-caption");
+    if(catalogNote) catalogNote.textContent="Catalogue d’illustration du projet universitaire : vendeurs, produits, prix et disponibilités sont fictifs. Les annonces réelles seront publiées après validation.";
+
+    const sellerPanel=document.querySelector(".seller-panel");
+    const sellerSignup=document.getElementById("sellerOpen");
+    if(sellerPanel&&sellerSignup&&!document.getElementById("sellerPanelLogin")){
+      const sellerActions=document.createElement("div");sellerActions.className="seller-actions";
+      const sellerLoginAction=document.createElement("button");sellerLoginAction.type="button";sellerLoginAction.id="sellerPanelLogin";sellerLoginAction.className="btn light";sellerLoginAction.textContent="Déjà vendeur ? Se connecter";
+      sellerLoginAction.addEventListener("click",function(){if(currentSeller&&sellerOf(currentSeller)){renderSellerWorkspace();document.getElementById("sellerWorkspaceDialog").showModal()}else document.getElementById("sellerLoginDialog").showModal()});
+      sellerActions.append(sellerSignup,sellerLoginAction);sellerPanel.appendChild(sellerActions);
+    }
+    const regionBand=document.createElement("section");regionBand.className="territory-band";regionBand.setAttribute("aria-label","Régions du Togo proposées dans les filtres du marché");
+    regionBand.innerHTML='<div class="wrap territory-in"><span class="territory-title">Un marché à l’image des territoires</span><div class="territory-list"><span>Maritime</span><span>Plateaux</span><span>Centrale</span><span>Kara</span><span>Savanes</span></div></div>';
+    const trustSection=document.querySelector(".trust");if(trustSection)trustSection.after(regionBand);
+    const loginButton=document.getElementById("sellerLoginOpen"),sellerNav=document.getElementById("mainNav"),headActions=document.querySelector(".head-actions"),searchForm=document.getElementById("searchForm");
+    if(loginButton&&sellerNav&&headActions&&searchForm){
+      function placeSellerLogin(){const mobile=window.matchMedia("(max-width:760px)").matches;if(mobile&&loginButton.parentElement!==sellerNav){sellerNav.appendChild(loginButton);loginButton.classList.add("nav-seller-login")}else if(!mobile&&loginButton.parentElement!==headActions){headActions.insertBefore(loginButton,searchForm);loginButton.classList.remove("nav-seller-login")}}
+      placeSellerLogin();window.addEventListener("resize",placeSellerLogin,{passive:true});
+      loginButton.addEventListener("click",function(){sellerNav.classList.remove("open");const toggle=document.getElementById("menuToggle");if(toggle)toggle.setAttribute("aria-expanded","false")});
+    }
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){
+      const revealTargets=document.querySelectorAll(".trust-item,.section-head,.seller-panel,.step");
+      const revealObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}})},{threshold:.14,rootMargin:"0px 0px -24px 0px"});
+      revealTargets.forEach(function(el,index){el.classList.add("maplenou-reveal");el.style.setProperty("--reveal-order",String(index%4));revealObserver.observe(el)});
+    }
     render();
   })();
 })();
