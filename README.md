@@ -14,3 +14,5 @@ Maquette universitaire pour mettre en relation acheteurs et producteurs, artisan
 ## Limites
 
 Cette maquette ne constitue pas un service de paiement et ne vérifie pas réellement les pièces CFE, NIF ou qualité. Ne saisissez pas de vrais identifiants. Les profils, annonces, commandes, stocks et signalements restent enregistrés dans le navigateur et ne sont pas synchronisés entre visiteurs. L’administration protégée est conservée sur l’hébergement privé. Les textes juridiques sont des brouillons pédagogiques, à faire valider avant toute exploitation réelle.
+
+Le site est republie automatiquement apres chaque mise a jour de la branche main.
