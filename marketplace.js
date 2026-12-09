@@ -307,6 +307,7 @@ document.getElementById('vendorWorkspaceOpen').addEventListener('click',()=>{if(
       .head-in{gap:22px}
       .nav{gap:20px}
       .nav a{font-size:14px}
+      @media(max-width:760px){.search:not(.active) input{font-size:0;caret-color:transparent}.search.active input{font-size:14px;caret-color:var(--forest)}}
       .seller-login-quick{min-height:42px;padding:0 15px;border-radius:999px}
       .hero-in{min-height:550px;gap:52px}
       .hero h1{font-size:clamp(48px,5.4vw,74px);line-height:1.02;max-width:680px}
