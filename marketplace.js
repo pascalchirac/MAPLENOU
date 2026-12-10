@@ -5,7 +5,7 @@
     reports: 'maplenou-reports-v2',
     currentSeller: 'maplenou-current-seller-v2'
   };
-  const productSheet = window.__MAPLENOU_PRODUCT_SHEET || 'maplenou-products.png';
+  const productSheet = window.__MAPLENOU_PRODUCT_SHEET || 'maplenou-products.jpg';
   const read = (key, fallback = []) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
   };
