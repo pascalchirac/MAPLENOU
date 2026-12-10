@@ -163,15 +163,6 @@ document.head.appendChild(sellerDashboardStyle); document.querySelector('.head-a
   });
   const checkoutOld=document.getElementById('checkoutForm'), checkoutForm=checkoutOld.cloneNode(true); checkoutOld.replaceWith(checkoutForm);
   const consent=document.createElement('label');consent.className='consent-line';consent.style.cssText='display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45;margin:12px 0';consent.innerHTML='<input type="checkbox" name="shareConsent" required style="width:auto;margin:4px 0 0"> J’accepte que mon nom, mon téléphone, ma localité et le contenu de la commande soient inclus dans le message WhatsApp que je choisirai d’envoyer au vendeur.';checkoutForm.insertBefore(consent,checkoutForm.querySelector('button[type="submit"]'));
-  checkoutForm.addEventListener('submit',e=>{
-    e.preventDefault(); const d=Object.fromEntries(new FormData(checkoutForm)), items=cartItems();
-    const groups=new Map(); for(const item of items){const key=item.product.sellerId||item.product.seller;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item)}
-    const actions=[...groups.entries()].map(([key,itemsForSeller])=>{const p=itemsForSeller[0].product,phone=productPhone(p),message=escapeOrderMessage(d.name,d.phone,d.area,itemsForSeller,d.mode);return phone?`<article class="order-contact"><b>${esc(p.seller)}</b><a class="mini-action" target="_blank" rel="noopener" href="${whatsappUrl(phone,message)}">Envoyer sur WhatsApp</a><a class="mini-action secondary" href="tel:${telPhone(phone)}">Appeler ${esc(p.seller)}</a></article>`:`<article class="order-contact"><b>${esc(p.seller)}</b><small>Coordonnées non renseignées dans cette fiche de démonstration.</small></article>`}).join('');
-    const reference='MAP-'+Date.now().toString().slice(-6),createdAt=new Date().toISOString();
-    const activeCustomer=customerRead("maplenou-customer-profile-v1",null);
-    if(activeCustomer&&activeCustomer.email){const customerHistory=customerRead("maplenou-customer-orders-v1",[]);customerHistory.unshift({reference:reference,createdAt:createdAt,payment:d.payment||"À convenir avec le vendeur",total:items.reduce((sum,item)=>sum+Number(item.product.price||0)*Number(item.qty||1),0),customerEmail:activeCustomer.email,items:items.map(function(item){return {name:item.product.name,quantity:item.qty,unitPrice:item.product.price,seller:item.product.seller}})});customerWrite("maplenou-customer-orders-v1",customerHistory)}
-    cart={}; writeStore('maplenou-cart',cart); renderCart(); checkoutForm.hidden=true; const success=document.getElementById('orderSuccess'); success.hidden=false; success.innerHTML=`<div class="check">✓</div><h3>Votre commande est prête</h3><p>Référence ${reference}. ${activeCustomer?"Votre commande est ajoutée à l’historique de votre profil sur cet appareil.":"Vous avez commandé sans compte : aucun historique client n’est créé pour cette commande."} Cliquez sur le contact du vendeur pour lui transmettre votre demande.</p>${actions}<button class="btn" type="button" id="finishOrder">Retour au marché</button>`; document.getElementById('finishOrder').addEventListener('click',()=>{document.getElementById('checkoutDialog').close();checkoutForm.hidden=false;success.hidden=true;checkoutForm.reset()});
-  });
   document.getElementById('sellerOpen').addEventListener('click',()=>{if(currentSeller && sellerOf(currentSeller)){renderSellerWorkspace();document.getElementById('sellerWorkspaceDialog').showModal()}else document.getElementById('sellerDialog').showModal()});
   function syncSellerLoginButton(){const button=document.getElementById('sellerLoginOpen');const seller=currentSeller&&sellerOf(currentSeller);if(button){button.innerHTML=seller?`<span class="seller-nav-dot" aria-hidden="true"></span><span class="seller-nav-copy"><b>Connecté vendeur</b><small>${esc(seller.shop)}</small></span>`:'Connexion vendeur';button.setAttribute('aria-label',seller?`Espace vendeur de ${seller.shop}`:'Se connecter à l’espace vendeur');button.classList.toggle('is-seller-connected',!!seller)}}
 function openSellerAccess(){if(currentSeller&&sellerOf(currentSeller)){renderSellerWorkspace();document.getElementById('sellerWorkspaceDialog').showModal();return}document.getElementById('sellerLoginForm').hidden=false;document.getElementById('sellerFirstAccessForm').hidden=true;document.getElementById('sellerLoginFeedback').textContent='';document.getElementById('sellerLoginDialog').showModal()}
@@ -304,10 +295,11 @@ document.getElementById('vendorWorkspaceOpen').addEventListener('click',()=>{if(
       const lines=items.map(function(x){return "• "+x.product.name+" × "+x.qty+" = "+money(x.product.price*x.qty)}).join("\n");
       return "Bonjour, je souhaite commander sur Maplenou.\nClient : "+name+"\nTéléphone : "+phone+"\nVille/quartier : "+area+"\nRéception : "+mode+"\nPaiement choisi (simulation) : "+payment+"\n\nArticles de ce vendeur :\n"+lines+"\nSous-total vendeur : "+money(totalFor(items))+"\nTotal du panier : "+money(overallTotal);
     };
-    // Replace the existing cart submit handler so each seller receives an exact summary and the buyer gets a demo receipt.
+    // Un seul gestionnaire prépare le reçu et les messages destinés à chaque vendeur.
     checkoutForm.addEventListener("submit",function(e){
-      e.preventDefault();e.stopImmediatePropagation();
+      e.preventDefault();
       const d=Object.fromEntries(new FormData(checkoutForm)),items=cartItems();
+      if(!items.length){showToast("Votre panier est vide.");return}
       const allTotal=totalFor(items),groups=new Map();
       items.forEach(function(item){const key=item.product.sellerId||item.product.seller;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item)});
       const actions=Array.from(groups.entries()).map(function(entry){
@@ -316,12 +308,18 @@ document.getElementById('vendorWorkspaceOpen').addEventListener('click',()=>{if(
         return phone?'<article class="order-contact"><b>'+esc(p.seller)+'</b><a class="mini-action" target="_blank" rel="noopener" href="'+whatsappUrl(phone,message)+'">Envoyer le récapitulatif sur WhatsApp</a><a class="mini-action secondary" href="tel:'+telPhone(phone)+'">Appeler '+esc(p.seller)+'</a></article>':'<article class="order-contact"><b>'+esc(p.seller)+'</b><small>Coordonnées absentes de cette fiche de démonstration.</small></article>';
       }).join("");
       const reference="MAP-"+Date.now().toString().slice(-6),createdAt=new Date().toLocaleString("fr-FR");
+      const activeCustomer=customerRead("maplenou-customer-profile-v1",null);
+      if(activeCustomer&&activeCustomer.email){
+        const customerHistory=customerRead("maplenou-customer-orders-v1",[]);
+        customerHistory.unshift({reference:reference,createdAt:new Date().toISOString(),payment:d.payment||"À convenir avec le vendeur",total:allTotal,customerEmail:activeCustomer.email,items:items.map(function(item){return {name:item.product.name,quantity:item.qty,unitPrice:item.product.price,seller:item.product.seller}})});
+        customerWrite("maplenou-customer-orders-v1",customerHistory);
+      }
       writeStore("maplenou-orders",[{reference:reference,createdAt:new Date().toISOString(),payment:d.payment,total:allTotal,items:items.map(function(x){return {name:x.product.name,quantity:x.qty,unitPrice:x.product.price}})}].concat(readStore("maplenou-orders",[])));
       cart={};writeStore("maplenou-cart",cart);renderCart();checkoutForm.hidden=true;
       const success=document.getElementById("orderSuccess");success.hidden=false;
       success.innerHTML='<div class="check">✓</div><h3>Commande simulée préparée</h3><div class="receipt-card"><strong>Reçu de démonstration · '+reference+'</strong><p>Date : '+createdAt+'</p><p>Moyen choisi : '+esc(d.payment)+' (simulation)</p><p>Total indicatif : <strong>'+money(allTotal)+'</strong></p><p>Aucun débit n’a été effectué.</p></div><p>Envoyez à chaque vendeur le récapitulatif exact de ses articles par WhatsApp.</p>'+actions+'<button class="btn" type="button" id="finishOrder">Retour au marché</button>';
       document.getElementById("finishOrder").addEventListener("click",function(){document.getElementById("checkoutDialog").close();checkoutForm.hidden=false;success.hidden=true;checkoutForm.reset()});
-    },true);
+    });
     document.getElementById("productGrid").addEventListener("click",function(e){
       const quote=e.target.closest("a[href*='wa.me']");
       if(quote&&quote.textContent.includes("Devis en gros")){const p=allProducts.find(function(x){return String(x.id)===quote.closest(".product-card")?.querySelector("[data-report]")?.dataset.report});if(p){const phone=productPhone(p),message="Bonjour, je souhaite un devis B2B pour "+p.name+". Origine : "+(p.origin||"à préciser")+". Stock affiché : "+Number(p.stock||0)+" unité(s). Merci de préciser vos tarifs de gros.";quote.href=whatsappUrl(phone,message)}}
