@@ -28,3 +28,9 @@ Le site est republie automatiquement apres chaque mise a jour de la branche main
 ## Avant une mise en production
 
 Brancher l’authentification et les données à un backend (par exemple Supabase), définir des règles RLS, déplacer quotas et modération côté serveur, configurer une adresse de contact réelle, puis faire valider les textes légaux. GitHub Pages héberge uniquement les fichiers statiques et ne fournit pas l’API d’administration.
+
+## Parcours de compte
+
+L’en-tête propose un point d’entrée unique « Mon compte ». L’utilisateur choisit ensuite l’espace acheteur ou vendeur ; l’accès vendeur direct reste disponible dans la section dédiée. L’achat sans compte reste possible.
+
+Les boutons Google et Facebook sont visibles mais désactivés tant que les applications OAuth et les URL de redirection ne sont pas configurées dans Supabase. Les profils et historiques de la maquette restent enregistrés localement dans le navigateur.
