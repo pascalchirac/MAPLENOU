@@ -188,7 +188,7 @@ export function mountLocalMarket() {
     if(b.hasAttribute('data-shop'))showShop(b.dataset.shop);
     if(b.hasAttribute('data-add'))transact(()=>add(b.dataset.add));
     if(b.dataset.thread)openChat(b.dataset.thread,b.dataset.role||'buyer');
-    if(b.dataset.ticket && receipt(b.dataset.ticket,'ticketBody',false,b.closest('#sellerWorkspaceDialog')?'seller':'buyer'))show('ticketDialog');
+    if(b.dataset.ticket && receipt(b.dataset.ticket,'ticketBody',false,b.closest('#sellerWorkspaceBody')?'seller':'buyer'))show('ticketDialog');
   });
   $('checkoutOpen').onclick=checkout;
   function chatFromCart(){

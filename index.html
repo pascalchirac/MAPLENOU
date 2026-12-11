@@ -1,828 +1,710 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#174b38">
-    <meta name="description" content="Maplenou, le marché en ligne qui rapproche producteurs, artisans et acheteurs autour des produits locaux.">
-    <meta property="og:title" content="Maplenou — Acheter local, simplement">
-    <meta property="og:description" content="Découvrez les produits de nos producteurs et artisans locaux.">
-    <link rel="canonical" href="https://pascalchirac.github.io/MAPLENOU/">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://pascalchirac.github.io/MAPLENOU/">
-    <meta property="og:image" content="https://pascalchirac.github.io/MAPLENOU/hero-maplenou.jpg">
-    <meta property="og:image:alt" content="Marché local Maplenou au Togo">
-    <meta name="twitter:card" content="summary_large_image">
-    <title>Maplenou — Acheter local, simplement</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="./maplenou.css">
-    <link rel="stylesheet" href="./responsive.css">
-  </head>
-  <body>
-    <div class="announcement">
-      <strong>Le marché du local</strong> — découvrez, soutenez, partagez les savoir-faire d’ici</div>
-    <div class="demo-notice" role="note">
-      <strong>Maquette universitaire</strong> — données conservées dans ce navigateur, non partagées entre visiteurs. Les commandes et les paiements sont simulés. Aucun débit réel.</div>
-    <header class="header">
-      <div class="wrap head-in">
-        <a class="brand" href="#accueil" aria-label="Maplenou, accueil">
-          <svg viewbox="0 0 64 64" role="img" aria-label="Logo Maplenou inspiré du drapeau togolais">
-            <defs>
-              <clippath id="maplenouFlagClip">
-                <circle cx="32" cy="32" r="29"></circle>
-              </clippath>
-            </defs>
-            <g clip-path="url(#maplenouFlagClip)">
-              <rect width="64" height="64" fill="#006A4E"></rect>
-              <path d="M3 15h58v8H3zM3 31h58v8H3zM3 47h58v8H3z" fill="#FFCE00"></path>
-              <path d="M3 3h27v27H3z" fill="#D21034"></path>
-              <path d="m16.5 7.5 1.8 5.5h5.8l-4.7 3.4 1.8 5.5-4.7-3.4-4.7 3.4 1.8-5.5-4.7-3.4h5.8z" fill="#fff"></path>
-            </g>
-            <path d="M13 28h4l3 20h25l4-16H19" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M22 35h21M23 41h18" stroke="#FFCE00" stroke-width="2.4" stroke-linecap="round"></path>
-            <circle cx="23" cy="53" r="2.8" fill="#fff"></circle>
-            <circle cx="42" cy="53" r="2.8" fill="#fff"></circle>
-          </svg>
-          <span class="brand-name">
-            <b>Maplenou</b>
-            <small>Acheter local, simplement</small>
-          </span>
-        </a>
-        <nav class="nav" id="mainNav" aria-label="Navigation principale">
-          <a href="#marche">Le marché</a>
-          <a href="#categories">Catégories</a>
-          <a href="#vendeurs">Vendre sur Maplenou</a>
-          <a href="#comment">Comment ça marche</a>
-        </nav>
-        <div class="head-actions">
-          <button type="button" id="customerAccountOpen" class="mini-action secondary customer-account-button" aria-label="Ouvrir Mon compte Maplenou">Mon compte</button>
-          <button class="session-logout" id="headerLogout" type="button" hidden="">Se déconnecter</button>
-          <form class="search" id="searchForm" role="search">
-            <label class="sr-only" for="searchInput">Rechercher un produit</label>
-            <input id="searchInput" type="search" placeholder="Un produit, un artisan…">
-            <button type="submit" aria-label="Rechercher">⌕</button>
-          </form>
-          <button class="icon-btn" id="cartOpen" aria-label="Ouvrir le panier" type="button">
-            <svg class="cart-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="21" r="1"></circle>
-              <circle cx="19" cy="21" r="1"></circle>
-              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 6H6"></path>
-            </svg>
-            <span class="cart-count" id="cartCount">0</span>
-          </button>
-          <a class="btn sell-short" href="#vendeurs">Devenir vendeur <span>↗</span>
-          </a>
-          <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" type="button">☰</button>
-        </div>
-      </div>
-    </header>
-    <main>
-      <section class="hero" id="accueil">
-        <div class="wrap hero-in">
-          <div>
-            <span class="eyebrow">Le meilleur de nos régions</span>
-            <h1>Le goût d’ici.<br>La fierté de <em>chez nous.</em>
-            </h1>
-            <p>Des produits choisis auprès de producteurs et d’artisans locaux. Explorez leurs histoires, trouvez vos coups de cœur et commandez en quelques gestes.</p>
-            <div class="hero-actions">
-              <a class="btn" href="#marche">Explorer le marché <span>→</span>
-              </a>
-              <a class="btn light" href="#vendeurs">Je suis vendeur</a>
-            </div>
-            <div class="hero-note">
-              <span>ƒle nú</span>
-              <span>Une expression éwé pour « acheter quelque chose ».</span>
-            </div>
-          </div>
-          <div class="hero-visual" aria-label="Productrice et marché local au Togo">
-            <img class="hero-photo" src="hero-maplenou.jpg" alt="Une productrice présente ses produits au marché local">
-            <div class="float-card top">
-              <span class="float-dot">✦</span>
-              <b>Du producteur à vous</b>
-              <small>Des rencontres qui ont du goût</small>
-            </div>
-            <div class="float-card bottom">
-              <b>Nos savoir-faire, à portée de main</b>
-              <small>Aliments · Artisanat · Créations</small>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="trust" aria-label="Les engagements de Maplenou">
-        <div class="wrap trust-in">
-          <div class="trust-item">
-            <span class="trust-icon">⌂</span>
-            <div>
-              <b>Des vendeurs d’ici</b>
-              <small>Producteurs &amp; artisans locaux</small>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">♡</span>
-            <div>
-              <b>Des achats qui soutiennent</b>
-              <small>La créativité et l’économie locale</small>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">✦</span>
-            <div>
-              <b>Des produits avec une histoire</b>
-              <small>Chaque boutique a son savoir-faire</small>
-            </div>
-          </div>
-          <div class="trust-item">
-            <span class="trust-icon">↗</span>
-            <div>
-              <b>Un parcours tout simple</b>
-              <small>Du catalogue à la commande</small>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="territory-band" aria-label="Régions du Togo proposées dans les filtres du marché">
-        <div class="wrap territory-in">
-          <span class="territory-title">Un marché à l’image des territoires</span>
-          <div class="territory-list">
-            <span>Maritime</span>
-            <span>Plateaux</span>
-            <span>Centrale</span>
-            <span>Kara</span>
-            <span>Savanes</span>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="categories">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">À chacun ses envies</div>
-              <h2>Explorer par univers</h2>
-              <p class="section-desc">Des trouvailles gourmandes et des pièces façonnées avec soin.</p>
-            </div>
-            <a href="#marche" class="text-link">Voir tout le marché →</a>
-          </div>
-          <div class="categories" id="categoryTiles">
-            <button class="category" data-category="Alimentation" type="button">
-              <span class="category-illustration">
-                <img class="category-photo" src="maplenou-products.jpg" alt="Produits d’épicerie locale et spécialités togolaises" style="left:-0%;top:-0%">
-              </span>
-              <span>
-                <b>Épicerie locale</b>
-                <small>Les goûts de chez nous</small>
-              </span>
-            </button>
-            <button class="category" data-category="Beauté &amp; soin" type="button">
-              <span class="category-illustration">
-                <img class="category-photo" src="maplenou-products.jpg" alt="Produits locaux de beauté et de soin fabriqués au Togo" style="left:-100%;top:-0%">
-              </span>
-              <span>
-                <b>Beauté &amp; soin</b>
-                <small>Naturellement bien</small>
-              </span>
-            </button>
-            <button class="category" data-category="Mode &amp; textile" type="button">
-              <span class="category-illustration">
-                <img class="category-photo" src="maplenou-products.jpg" alt="Tissus, vêtements et créations textiles de producteurs togolais" style="left:-200%;top:-0%">
-              </span>
-              <span>
-                <b>Mode &amp; textile</b>
-                <small>Des étoffes vivantes</small>
-              </span>
-            </button>
-            <button class="category" data-category="Maison &amp; artisanat" type="button">
-              <span class="category-illustration">
-                <img class="category-photo" src="maplenou-products.jpg" alt="Objets artisanaux et créations pour la maison fabriqués localement" style="left:-300%;top:-0%">
-              </span>
-              <span>
-                <b>Maison &amp; artisanat</b>
-                <small>Fait main, fait avec cœur</small>
-              </span>
-            </button>
-            <button class="category" data-category="Boissons" type="button">
-              <span class="category-illustration">
-                <img class="category-photo" src="maplenou-products.jpg" alt="Boissons et produits locaux du terroir togolais" style="left:-300%;top:-100%">
-              </span>
-              <span>
-                <b>Boissons &amp; saveurs</b>
-                <small>À savourer doucement</small>
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
-      <section class="market" id="marche">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">LE MARCHÉ LOCAL</div>
-              <h2>Les coups de cœur du marché</h2>
-              <p class="section-desc">Des produits du terroir et des créations façonnées au Togo.</p>
-            </div>
-            <a href="#vendeurs" class="text-link">Présenter mes produits →</a>
-          </div>
-          <div class="filters" id="filters">
-            <button class="filter active" data-filter="Tous" type="button">Tout découvrir</button>
-            <button class="filter" data-filter="Alimentation" type="button">Épicerie</button>
-            <button class="filter" data-filter="Beauté &amp; soin" type="button">Soin</button>
-            <button class="filter" data-filter="Mode &amp; textile" type="button">Textile</button>
-            <button class="filter" data-filter="Maison &amp; artisanat" type="button">Artisanat</button>
-            <button class="filter" data-filter="Boissons" type="button">Boissons</button>
-            <div class="geo-filters">
-              <select class="sort" id="regionFilter" aria-label="Filtrer par région" title="Région">
-                <option value="">Toutes les régions</option>
-                <option>Maritime</option>
-                <option>Plateaux</option>
-                <option>Centrale</option>
-                <option>Kara</option>
-                <option>Savanes</option>
-              </select>
-              <select class="sort" id="cityFilter" aria-label="Filtrer par localité du vendeur" title="Ville ou localité">
-                <option value="">Toutes les localités</option>
-                <option>Lomé</option>
-                <option>Kpalimé</option>
-                <option>Atakpamé</option>
-                <option>Sokodé</option>
-                <option>Kara</option>
-                <option>Dapaong</option>
-                <option>Kovié</option>
-                <option>Tsévié</option>
-                <option>Agou</option>
-              </select>
-            </div>
-            <select class="sort" id="sortSelect" aria-label="Trier les produits">
-              <option value="featured">Trier : sélection Maplenou</option>
-              <option value="price-asc">Prix croissant</option>
-              <option value="price-desc">Prix décroissant</option>
-              <option value="newest">Derniers ajouts</option>
-              <option value="trending">Tendances</option>
-            </select>
-          </div>
-          <div class="product-grid" id="productGrid" aria-live="polite"></div>
-          <p class="demo-caption">Catalogue de démonstration : produits, prix et stocks fictifs. Les coordonnées de test des boutiques sont accessibles dans le ticket.</p>
-        </div>
-      </section>
-      <section class="seller-banner" id="vendeurs">
-        <div class="wrap">
-          <div class="seller-panel">
-            <div>
-              <div class="section-kicker">Vous créez, cultivez ou transformez ?</div>
-              <h2>Votre talent mérite<br>d’être découvert.</h2>
-              <p>Inscrivez votre activité, ajoutez vos produits et gérez vos annonces. 3 soumissions gratuites par jour ; après certification et abonnement confirmé, vos limites sont levées et vos produits peuvent être mis en avant.</p>
-            </div>
-            <div class="seller-actions">
-              <button class="btn" id="sellerOpen" type="button">Présenter ma boutique <span>→</span>
-              </button>
-              <button type="button" id="sellerPanelLogin" class="btn light">Déjà vendeur ? Se connecter</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="steps" id="comment">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <div class="section-kicker">Simple pour tout le monde</div>
-              <h2>Le local, en trois étapes</h2>
-            </div>
-          </div>
-          <div class="steps-grid">
-            <article class="step">
-              <span class="step-num">01</span>
-              <h3>Découvrez</h3>
-              <p>Parcourez les produits et apprenez qui les fabrique, les cultive ou les transforme.</p>
-            </article>
-            <article class="step">
-              <span class="step-num">02</span>
-              <h3>Choisissez</h3>
-              <p>Sélectionnez les produits d’une boutique et échangez avec le vendeur dans le chat, même sans compte.</p>
-            </article>
-            <article class="step">
-              <span class="step-num">03</span>
-              <h3>Échangez</h3>
-              <p>Validez votre ticket simulé. Si nécessaire, contactez ensuite la boutique par téléphone ou WhatsApp.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="wrap">
-        <div class="footer-top">
-          <div>
-            <div class="footer-brand">Maplenou</div>
-            <p>Le marché en ligne qui rapproche les produits locaux, celles et ceux qui les créent et celles et ceux qui les aiment.</p>
-          </div>
-          <div>
-            <h4>Découvrir</h4>
-            <div class="footer-links">
-              <a href="#marche">Le marché</a>
-              <a href="#categories">Nos univers</a>
-              <a href="#comment">Comment ça marche</a>
-              <button class="footer-button" id="accountHubFooter" type="button">Mon compte / espace vendeur</button>
-              <button class="footer-button" id="adminOpen" type="button">Administration</button>
-              <button class="footer-button" type="button" id="maplenouReset">Mode démonstration · Réinitialiser</button>
-              <button class="footer-button" type="button" data-legal-open="terms">CGU / CGV</button>
-              <button class="footer-button" type="button" data-legal-open="privacy">Protection des données personnelles</button>
-              <button class="footer-button" type="button" data-policy-open="notice">Mentions légales</button>
-              <button class="footer-button" type="button" data-policy-open="criteria">Critères de vérification des vendeurs</button>
-            </div>
-          </div>
-          <div>
-            <h4>Pour les vendeurs</h4>
-            <div class="footer-links">
-              <a href="#vendeurs">Présenter ma boutique</a>
-              <a href="mailto:contact@maplenou.tg">Contact : contact@maplenou.tg</a>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 Maplenou — maquette de projet universitaire.</span>
-          <span class="ewe-note">ƒle nú · Acheter local, soutenir nos talents.</span>
-        </div>
-      </div>
-    </footer>
-    <dialog class="drawer cart-dialog" id="cartDrawer" aria-label="Panier">
-      <div class="drawer-head">
-        <h2>Votre panier <span style="font:12px var(--sans);color:var(--muted)" id="cartSubCount">(0)</span>
-        </h2>
-        <button class="close" id="cartClose" aria-label="Fermer le panier" type="button">×</button>
-      </div>
-      <div class="cart-lines" id="cartLines"></div>
-      <div class="cart-total">
-        <div class="total-row">
-          <span>Total indicatif</span>
-          <span id="cartTotal">0 FCFA</span>
-        </div>
-        <div class="cart-extra">
-          <button class="report-link" id="cartChat" disabled type="button">Discuter avec la boutique</button>
-          <button class="report-link" id="cartHistory" type="button">Mes tickets et discussions</button>
-        </div>
-        <button class="btn" id="checkoutOpen" disabled type="button">Continuer ma commande</button>
-        <small>Un panier et un ticket par boutique.</small>
-      </div>
-    </dialog>
-    <dialog id="checkoutDialog">
-      <div class="modal-head">
-        <h2>Finaliser la commande</h2>
-        <button class="close" data-close="checkoutDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <form class="form" id="checkoutForm">
-        <div class="field">
-          <label for="buyerName">Votre nom</label>
-          <input id="buyerName" name="name" required="" autocomplete="name" placeholder="Ex. Akouvi Afi">
-        </div>
-        <div class="field">
-          <label for="buyerPhone">Téléphone</label>
-          <input id="buyerPhone" name="phone" required="" inputmode="tel" autocomplete="tel" placeholder="Ex. 90 00 00 00">
-        </div>
-        <div class="field">
-          <label for="buyerArea">Ville / quartier</label>
-          <input id="buyerArea" name="area" required="" placeholder="Ex. Lomé, Agoè">
-        </div>
-        <div class="field">
-          <label for="receiveMode">Mode de réception souhaité</label>
-          <select id="receiveMode" name="mode">
-            <option>À convenir avec le vendeur</option>
-            <option>Retrait</option>
-            <option>Livraison (à confirmer)</option>
-          </select>
-        </div>
-        <p class="form-note">Choisissez la réception et le paiement simulé pour obtenir votre ticket. Aucun débit réel.</p>
-        <p class="customer-checkout-note">Commande possible sans compte. Le ticket et les messages restent enregistrés sur cet appareil.</p>
-        <div class="field">
-          <label for="paymentMode">Mode de paiement (simulation uniquement)</label>
-          <select id="paymentMode" name="payment">
-            <option value="Mixx by Yas">Mixx by Yas — simulation</option>
-            <option value="Flooz">Flooz — simulation</option>
-            <option value="Paiement à la livraison">Paiement à la livraison</option>
-          </select>
-          <small>Aucun paiement réel ni débit ne sera effectué.</small>
-        </div>
-        <button type="button" class="mini-action secondary" id="checkoutChat">Discuter avec la boutique</button>
-        <button class="btn" type="submit">Valider et obtenir mon ticket</button>
-      </form>
-      <div id="orderSuccess" class="success" hidden=""></div>
-    </dialog>
-    <dialog id="sellerDialog">
-      <div class="modal-head">
-        <h2>Présenter ma boutique</h2>
-        <button class="close" data-close="sellerDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <form class="form" id="sellerForm">
-        <div class="field">
-          <label for="shopName">Nom de l’activité</label>
-          <input id="shopName" name="shop" required="" placeholder="Le nom de votre atelier ou exploitation">
-        </div>
-        <div class="field">
-          <label for="sellerName">Votre nom</label>
-          <input id="sellerName" name="name" required="" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="sellerPhone">Téléphone de contact</label>
-          <input id="sellerPhone" name="phone" inputmode="tel" autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="sellerLocality">Ville / localité du vendeur</label>
-          <input id="sellerLocality" name="locality" maxlength="60" placeholder="Ex. Lomé, Kpalimé, Kara">
-          <small>Cette localité aidera les acheteurs à repérer votre activité.</small>
-        </div>
-        <div class="field">
-          <label for="sellerPassword">Mot de passe vendeur (8 caractères minimum)</label>
-          <input id="sellerPassword" name="password" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
-        </div>
-        <div class="field">
-          <label for="sellerPasswordConfirm">Confirmer le mot de passe</label>
-          <input id="sellerPasswordConfirm" name="passwordConfirm" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
-        </div>
-        <div class="field">
-          <label for="sellerEmail">Adresse e-mail</label>
-          <input id="sellerEmail" name="email" type="email" autocomplete="email">
-          <small>Renseignez un e-mail ou un téléphone. Le téléphone permet à l’acheteur de vous joindre depuis son ticket, après la commande simulée.</small>
-        </div>
-        <div class="field">
-          <label for="sellerCategory">Votre univers</label>
-          <select id="sellerCategory" name="category">
-            <option>Alimentation</option>
-            <option>Beauté &amp; soin</option>
-            <option>Mode &amp; textile</option>
-            <option>Maison &amp; artisanat</option>
-            <option>Boissons</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="sellerStory">Parlez-nous de votre savoir-faire</label>
-          <textarea id="sellerStory" name="story" placeholder="Quelques lignes sur vos produits et votre activité"></textarea>
-        </div>
-        <div class="field">
-          <label for="sellerCfe">Numéro CFE / Carte Unique de Création d’Entreprise</label>
-          <input id="sellerCfe" name="cfeNumber" maxlength="80" autocomplete="off" placeholder="À renseigner pour la certification">
-        </div>
-        <div class="field">
-          <label for="sellerNif">Numéro d’Identification Fiscale (NIF)</label>
-          <input id="sellerNif" name="nif" maxlength="80" autocomplete="off" placeholder="À renseigner pour la certification">
-        </div>
-        <div class="field">
-          <label for="sellerAtn">Référence certificat qualité / norme ATN (facultatif)</label>
-          <input id="sellerAtn" name="atnCert" maxlength="100" autocomplete="off" placeholder="Référence ou numéro du certificat">
-        </div>
-        <label class="consent-line">
-          <input type="checkbox" name="formalizationHelp" value="yes" style="width:auto"> Je souhaite être orienté vers les démarches de formalisation.</label>
-        <div class="kyc-links">
-          <div class="kyc-links">
-            <a href="https://service-public.gouv.tg/service/62197bd433c0179346497cd0/creation-dissolution/creer-une-entreprise-personne-physique-entreprise-individuelle" target="_blank" rel="noopener">Formaliser une entreprise individuelle (CFE)</a> · <a href="https://service-public.gouv.tg/service/62197bd433c0179346497ce2/creation-dissolution/creer-une-societe" target="_blank" rel="noopener">Créer une société (CFE)</a>
-            <br>
-            <a href="https://togotax.otr.tg/" target="_blank" rel="noopener">Portail NIF de l’OTR</a> · <a href="https://www.iso.org/member/2143.html" target="_blank" rel="noopener">Informations sur l’ATN</a>
-          </div>
-        </div>
-        <p class="kyc-note">Maquette pédagogique : n’utilisez pas de vrais numéros CFE/NIF. Ces champs ne sont pas vérifiés auprès des organismes et seront enregistrés localement dans ce navigateur.</p>
-        <p class="form-note">Inscription de démonstration : profil et accès enregistrés uniquement dans ce navigateur ; aucune authentification serveur n’est assurée.</p>
-        <button class="btn" type="submit">Créer mon profil vendeur</button>
-      </form>
-      <div id="sellerSuccess" class="success" hidden=""></div>
-    </dialog>
-    <dialog class="market-modal" id="shopDialog" aria-labelledby="shopTitle">
-      <div class="modal-head">
-        <h2 id="shopTitle">Boutique</h2>
-        <button type="button" class="close" data-close="shopDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body" id="shopBody"></div>
-    </dialog>
-    <dialog class="market-modal" id="itemDialog" aria-labelledby="itemTitle">
-      <div class="modal-head">
-        <h2 id="itemTitle">Fiche produit</h2>
-        <button type="button" class="close" data-close="itemDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body" id="itemBody"></div>
-    </dialog>
-    <dialog class="market-modal" id="ticketDialog" aria-labelledby="ticketTitle">
-      <div class="modal-head">
-        <h2 id="ticketTitle">Ticket Maplenou</h2>
-        <button type="button" class="close" data-close="ticketDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body" id="ticketBody"></div>
-    </dialog>
-    <dialog class="market-modal" id="ticketsDialog" aria-labelledby="ticketsTitle">
-      <div class="modal-head">
-        <h2 id="ticketsTitle">Mes tickets et discussions</h2>
-        <button type="button" class="close" data-close="ticketsDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body" id="ticketsBody"></div>
-    </dialog>
-    <dialog class="market-modal" id="switchDialog" aria-labelledby="switchTitle">
-      <div class="modal-head">
-        <h2 id="switchTitle">Changer de boutique ?</h2>
-        <button type="button" class="close" data-close="switchDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body">
-        <p id="switchText"></p>
-        <div id="switchChoices"></div>
-        <button type="button" class="mini-action secondary" data-close="switchDialog">Garder le panier actuel</button>
-      </div>
-    </dialog>
-    <dialog class="market-modal" id="chatDialog" aria-labelledby="chatTitle">
-      <div class="modal-head">
-        <h2 id="chatTitle">Discussion</h2>
-        <button type="button" class="close" data-close="chatDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body">
-        <p class="form-note" id="chatContext"></p>
-        <div id="chatMessages" class="chat-log" role="log" aria-live="polite"></div>
-        <form id="chatForm" class="form">
-          <label for="chatMessage">Votre message</label>
-          <textarea id="chatMessage" required="" maxlength="1000" rows="2"></textarea>
-          <button class="btn" type="submit">Envoyer dans la démo</button>
-        </form>
-      </div>
-    </dialog>
-    <dialog class="market-modal" id="demoAdminDialog" aria-labelledby="demoAdminTitle">
-      <div class="modal-head">
-        <h2 id="demoAdminTitle">Administration de démonstration</h2>
-        <button type="button" class="close" data-close="demoAdminDialog" aria-label="Fermer">×</button>
-      </div>
-      <div class="modal-body">
-        <p>Simulation dans ce navigateur. En production, l’authentification et le contrôle des rôles doivent être assurés côté serveur.</p>
-        <form class="form" id="demoAdminForm">
-          <p>Accès démo : <b>admin / admin</b>
-          </p>
-          <label class="field">Identifiant<input name="login" required="" autocomplete="off">
-          </label>
-          <label class="field">Mot de passe<input name="password" type="password" required="" autocomplete="off" maxlength="256">
-          </label>
-          <p id="demoAdminError" role="status"></p>
-          <button class="btn">Ouvrir la modération locale</button>
-        </form>
-      </div>
-    </dialog>
-    <dialog id="productDialog">
-      <div class="modal-head">
-        <h2>Ajouter un produit</h2>
-        <button class="close" data-close="productDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <form class="form" id="productForm">
-        <div class="field">
-          <label for="productName">Nom du produit</label>
-          <input id="productName" name="name" required="" maxlength="80">
-        </div>
-        <div class="field">
-          <label for="productCategory">Catégorie</label>
-          <select id="productCategory" name="category" required="">
-            <option>Alimentation</option>
-            <option>Beauté &amp; soin</option>
-            <option>Mode &amp; textile</option>
-            <option>Maison &amp; artisanat</option>
-            <option>Boissons</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="productPrice">Prix en FCFA</label>
-          <input id="productPrice" name="price" type="number" min="1" required="">
-        </div>
-        <div class="field">
-          <label for="productPlace">Ville / localité</label>
-          <input id="productPlace" name="place" required="" maxlength="60">
-          <small>Ville / localité ; exemples : Lomé, Kpalimé, Atakpamé, Sokodé, Kara, Dapaong.</small>
-        </div>
-        <div class="field">
-          <label for="productRegion">Région économique</label>
-          <select id="productRegion" name="region" required="">
-            <option value="">Choisir une région</option>
-            <option>Maritime</option>
-            <option>Plateaux</option>
-            <option>Centrale</option>
-            <option>Kara</option>
-            <option>Savanes</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="productOrigin">Origine / matière première locale</label>
-          <input id="productOrigin" name="origin" required="" maxlength="160" placeholder="Ex. manioc d’Agou, karité local">
-        </div>
-        <div class="field">
-          <label for="productProducer">Producteur / coopérative</label>
-          <input id="productProducer" name="producer" required="" maxlength="120">
-        </div>
-        <div class="field">
-          <label for="productStock">Stock disponible (unités)</label>
-          <input id="productStock" name="stock" type="number" min="0" value="1" required="">
-        </div>
-        <div class="field">
-          <label for="productDesc">Description</label>
-          <textarea id="productDesc" name="desc" required="" maxlength="500"></textarea>
-        </div>
-        <div class="field">
-          <label for="productImage">Photo du produit</label>
-          <input id="productImage" name="image" type="file" accept="image/*">
-          <small>Image compressée pour la démonstration dans ce navigateur.</small>
-        </div>
-        <p class="form-note">Chaque vendeur gratuit peut soumettre 3 fiches par jour. Les fiches restent en attente jusqu’à la validation de l’administrateur.</p>
-        <button class="btn" type="submit">Soumettre à la modération</button>
-      </form>
-    </dialog>
-    <dialog id="sellerWorkspaceDialog">
-      <div class="modal-head">
-        <h2>Mon espace vendeur</h2>
-        <button class="close" data-close="sellerWorkspaceDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <div id="sellerWorkspaceBody"></div>
-    </dialog>
-    <dialog id="reportDialog">
-      <div class="modal-head">
-        <h2>Signaler une annonce</h2>
-        <button class="close" data-close="reportDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <form class="form" id="reportForm">
-        <input type="hidden" name="productId">
-        <div class="field">
-          <label for="reportReason">Motif</label>
-          <select id="reportReason" name="reason">
-            <option>Informations trompeuses</option>
-            <option>Prix incohérent</option>
-            <option>Produit potentiellement interdit</option>
-            <option>Suspicion d’arnaque</option>
-            <option>Autre incohérence</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="reportDetails">Détails (facultatif)</label>
-          <textarea id="reportDetails" name="details" maxlength="500"></textarea>
-        </div>
-        <p class="form-note">Le signalement sera visible dans l’espace de modération de cette maquette.</p>
-        <button class="btn" type="submit">Envoyer le signalement</button>
-      </form>
-    </dialog>
-    <dialog id="adminDialog">
-      <div class="modal-head">
-        <h2>Modération Maplenou</h2>
-        <button class="close" data-close="adminDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <div class="admin-content" id="adminContent"></div>
-    </dialog>
-    <dialog id="sellerLoginDialog" aria-labelledby="sellerLoginTitle">
-      <div class="modal-head">
-        <h2 id="sellerLoginTitle">Espace vendeur</h2>
-        <button class="close" data-close="sellerLoginDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <form class="form" id="sellerLoginForm">
-        <p class="form-note">Retrouvez votre profil avec l’e-mail ou le téléphone et le mot de passe créés à l’inscription. Les profils de cette maquette restent dans ce navigateur.</p>
-        <div class="field">
-          <label for="sellerLoginPhone">E-mail ou téléphone</label>
-          <input id="sellerLoginPhone" name="identifier" type="text" required="" autocomplete="username">
-        </div>
-        <div class="field">
-          <label for="sellerLoginPassword">Mot de passe</label>
-          <input id="sellerLoginPassword" name="password" type="password" required="" autocomplete="current-password" maxlength="256">
-        </div>
-        <p id="sellerLoginFeedback" class="form-note" aria-live="polite"></p>
-        <button class="btn" type="submit">Se connecter</button>
-        <button class="report-link" type="button" id="sellerFirstAccessOpen">Première connexion ou ancien profil</button>
-        <button class="report-link" type="button" id="sellerLoginRegister">Créer un compte vendeur</button>
-      </form>
-      <form class="form" id="sellerFirstAccessForm" hidden="">
-        <h3>Activer l’accès à un profil existant</h3>
-        <p class="prototype-note">Cette option associe un mot de passe au profil déjà enregistré sur cet appareil. Elle ne vérifie pas l’identité auprès d’un serveur.</p>
-        <div class="field">
-          <label for="sellerFirstPhone">Téléphone du profil existant</label>
-          <input id="sellerFirstPhone" name="phone" type="tel" required="" autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="sellerFirstPassword">Nouveau mot de passe (8 caractères minimum)</label>
-          <input id="sellerFirstPassword" name="password" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
-        </div>
-        <div class="field">
-          <label for="sellerFirstConfirm">Confirmer le mot de passe</label>
-          <input id="sellerFirstConfirm" name="passwordConfirm" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
-        </div>
-        <p id="sellerFirstFeedback" class="form-note" aria-live="polite"></p>
-        <button class="btn" type="submit">Enregistrer mon accès vendeur</button>
-        <button class="report-link" type="button" id="sellerBackToLogin">Retour à la connexion</button>
-      </form>
-    </dialog>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
-      <div class="modal-head">
-        <h2 id="termsTitle">Conditions d’utilisation et de vente — projet</h2>
-        <button class="close" data-legal-close="termsDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <p class="kyc-note">Projet pédagogique : brouillon à faire valider juridiquement et à compléter avant une activité réelle.</p>
-      <h3>1. Rôle de Maplenou</h3>
-      <p>Maplenou met en relation acheteurs et vendeurs. Chaque vendeur reste responsable de son identité, de l’exactitude des annonces, de la disponibilité, des prix, de la conformité et de la livraison. Un badge Maplenou ne vaut pas certification délivrée par une autorité publique.</p>
-      <h3>2. Commandes et paiement</h3>
-      <p>Le panier prépare une demande de commande. Disponibilité, retrait ou livraison et paiement sont à confirmer avec le vendeur. Mixx by Yas, Flooz et paiement à la livraison sont ici simulés : aucune transaction réelle n’a lieu.</p>
-      <h3>3. Informations à compléter</h3>
-      <p>Avant mise en service, renseigner l’identité juridique de l’éditeur, son adresse et contacts, les modalités de réclamation, frais, livraison, retour et remboursement, ainsi que les obligations applicables aux vendeurs. Référence de travail : loi togolaise n° 2017-007 du 22 juin 2017 relative aux transactions électroniques.</p>
-      <p>
-        <a href="https://jo.gouv.tg/sites/default/files/JO/JOS_07_07_2017-62E%20ANNEE%20N%C2%B021%20QUARTO.pdf#page=16" target="_blank" rel="noopener">Journal officiel — loi n° 2017-007</a>
-      </p>
-    </dialog>
-    <dialog class="legal-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
-      <div class="modal-head">
-        <h2 id="privacyTitle">Politique de confidentialité — maquette</h2>
-        <button class="close" data-legal-close="privacyDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <p class="kyc-note">Brouillon pédagogique : l’éditeur et le responsable de traitement doivent être identifiés ; validation IPDCP/juridique à effectuer avant collecte réelle.</p>
-      <h3>Données et stockage</h3>
-      <p>La démonstration peut conserver dans le navigateur les comptes acheteurs et vendeurs, les mots de passe sous forme hachée et salée, les discussions et tickets simulés, les compteurs de vues, références CFE/NIF/ATN saisies, annonces, stock, commandes, favoris et signalements. Ces informations restent dans le stockage local de ce navigateur et ne sont pas synchronisées entre visiteurs.</p>
-      <h3>Commandes et choix</h3>
-      <p>Les coordonnées et le récapitulatif d’achat ne sont transmis au vendeur que lorsque l’acheteur choisit d’ouvrir WhatsApp ou d’appeler. Les paiements affichés sont simulés. N’entrez pas de vrais identifiants, documents ou données sensibles dans la maquette.</p>
-      <h3>Effacement et droits</h3>
-      <p>Le bouton « Mode démonstration · Réinitialiser » efface les données Maplenou du navigateur. Avant exploitation réelle, préciser les finalités, base juridique, destinataires, conservation, sécurité, contact et modalités d’exercice des droits auprès de l’IPDCP.</p>
-      <p>Référence : loi n° 2019-014 du 29 octobre 2019 relative à la protection des données à caractère personnel.</p>
-      <p>
-        <a href="https://jo.gouv.tg/sites/default/files/JO/JOS_29_10_2019-64E%20ANNEE%20N%C2%B026%20TER.pdf#page=1" target="_blank" rel="noopener">Journal officiel — loi n° 2019-014</a> · <a href="https://ipdcp.tg/" target="_blank" rel="noopener">IPDCP</a>
-      </p>
-    </dialog>
-    <dialog class="legal-dialog" id="noticeDialog" aria-labelledby="noticeTitle">
-      <div class="modal-head">
-        <h2 id="noticeTitle">Mentions légales — projet pédagogique</h2>
-        <button class="close" data-policy-close="noticeDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <p class="kyc-note">Brouillon à compléter et à faire valider avant une mise en service réelle.</p>
-      <h3>Éditeur du service</h3>
-      <p>Maplenou est une maquette universitaire consacrée à la promotion des produits locaux au Togo. Le nom légal de l’éditeur, son adresse, ses contacts et son numéro d’immatriculation ne sont pas renseignés dans cette démonstration et devront être ajoutés avant toute exploitation.</p>
-      <h3>Hébergement et responsabilité</h3>
-      <p>Les coordonnées de l’hébergeur, les modalités de modération, de réclamation et de retrait d’annonce devront être précisées avant publication commerciale. Les annonces et vendeurs du catalogue de démonstration sont fictifs.</p>
-      <p>Les CGU/CGV et la politique de confidentialité sont des projets de travail, pas des avis juridiques ni une attestation de conformité.</p>
-    </dialog>
-    <dialog class="legal-dialog" id="criteriaDialog" aria-labelledby="criteriaTitle">
-      <div class="modal-head">
-        <h2 id="criteriaTitle">Critères de vérification des vendeurs</h2>
-        <button class="close" data-policy-close="criteriaDialog" aria-label="Fermer" type="button">×</button>
-      </div>
-      <p class="kyc-note">Contrôle manuel simulé par l’administrateur : aucun registre public n’est interrogé automatiquement.</p>
-      <h3>Vendeur</h3>
-      <ul>
-        <li>Identité et coordonnées cohérentes, avec confirmation du contact.</li>
-        <li>Numéros CFE et NIF déclarés, à contrôler auprès des organismes compétents avant une vraie certification.</li>
-        <li>Activité, localité et origine locale décrites de façon cohérente ; signalements examinés par l’administrateur.</li>
-      </ul>
-      <h3>Produit et qualité</h3>
-      <ul>
-        <li>Origine et matière première précisées, avec producteur ou coopérative identifiés.</li>
-        <li>Disponibilité et description conformes à l’annonce.</li>
-        <li>Référence de certificat ATN ou pièces sanitaires examinées lorsqu’elles s’appliquent ; une saisie déclarative n’est pas une validation.</li>
-      </ul>
-      <p>Les badges « Vendeur vérifié » et « Made in Togo » sont des repères de la maquette. Ils ne remplacent ni une certification officielle, ni une autorisation sanitaire ou commerciale.</p>
-      <p>
-        <a href="https://service-public.gouv.tg/" target="_blank" rel="noopener">Démarches CFE sur service-public.gouv.tg</a> · <a href="https://togotax.otr.tg/" target="_blank" rel="noopener">Portail NIF de l’OTR</a>
-      </p>
-    </dialog>
-    <dialog id="customerAccountDialog" class="customer-account-dialog" aria-labelledby="customerAccountTitle">
-      <div class="modal-head">
-        <h2 id="customerAccountTitle">Mon compte client</h2>
-        <button class="close" type="button" data-customer-close="" aria-label="Fermer">×</button>
-      </div>
-      <div class="customer-account-body" id="customerAccountBody"></div>
-    </dialog>
-    <dialog id="accountHubDialog" class="account-hub-dialog" aria-labelledby="accountHubTitle">
-      <div class="modal-head">
-        <h2 id="accountHubTitle">Mon compte Maplenou</h2>
-        <button class="close" type="button" data-account-close="" aria-label="Fermer">×</button>
-      </div>
-      <div class="account-hub-body">
-        <p class="account-hub-intro">Un seul accès pour retrouver vos achats ou gérer votre activité sur le marché local.</p>
-        <div class="account-role-grid">
-          <button type="button" class="account-role-card" id="accountBuyerOpen">
-            <span class="account-role-icon">♡</span>
-            <span>
-              <strong>Espace acheteur</strong>
-              <small>Se connecter, créer un compte ou retrouver ses tickets</small>
-            </span>
-            <b aria-hidden="true">→</b>
-          </button>
-          <button type="button" class="account-role-card" id="accountSellerOpen">
-            <span class="account-role-icon">▣</span>
-            <span>
-              <strong>Espace vendeur</strong>
-              <small>Connexion et gestion de vos annonces</small>
-            </span>
-            <b aria-hidden="true">→</b>
-          </button>
-        </div>
-        <div class="account-social">
-          <div class="account-divider">
-            <span>ou continuer avec</span>
-          </div>
-          <div class="account-social-grid">
-            <button type="button" class="social-option" disabled aria-describedby="socialSetupNote">
-              <span class="google-mark" aria-hidden="true">G</span>
-              <span>Continuer avec Google</span>
-              <small>À configurer</small>
-            </button>
-            <button type="button" class="social-option" disabled aria-describedby="socialSetupNote">
-              <span class="facebook-mark" aria-hidden="true">f</span>
-              <span>Continuer avec Facebook</span>
-              <small>À configurer</small>
-            </button>
-          </div>
-          <p id="socialSetupNote" class="account-setup-note">Une future version partagée utilisera Supabase pour les comptes et les données, avec contrôle des rôles côté serveur. Les accès sociaux sont prévus pour cette version.</p>
-        </div>
-        <div class="account-hub-foot">
-          <span>Vous pouvez acheter sans créer de compte.</span>
-          <button type="button" class="report-link" data-account-guest="">Continuer sans compte</button>
-        </div>
-      </div>
-    </dialog>
-    <script type="module" src="./app.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174b38">
+    <meta name="description" content="Maplenou, le marché en ligne qui rapproche producteurs, artisans et acheteurs autour des produits locaux.">
+    <meta property="og:title" content="Maplenou — Acheter local, simplement">
+    <meta property="og:description" content="Découvrez les produits de nos producteurs et artisans locaux.">
+    <link rel="canonical" href="https://pascalchirac.github.io/MAPLENOU/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pascalchirac.github.io/MAPLENOU/">
+    <meta property="og:image" content="https://pascalchirac.github.io/MAPLENOU/hero-maplenou.jpg">
+    <meta property="og:image:alt" content="Marché local Maplenou au Togo">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Maplenou — Acheter local, simplement</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="./maplenou.css">
+    <link rel="stylesheet" href="./responsive.css">
+  <link rel="stylesheet" href="./comptes.css?v=1"></head>
+  <body>
+    <div class="announcement">
+      <strong>Le marché du local</strong> — découvrez, soutenez, partagez les savoir-faire d’ici</div>
+    <div class="demo-notice" role="note">
+      <strong>Maquette universitaire</strong> — données conservées dans ce navigateur, non partagées entre visiteurs. Les commandes et les paiements sont simulés. Aucun débit réel.</div>
+    <header class="header">
+      <div class="wrap head-in">
+        <a class="brand" href="#accueil" aria-label="Maplenou, accueil">
+          <svg viewbox="0 0 64 64" role="img" aria-label="Logo Maplenou inspiré du drapeau togolais">
+            <defs>
+              <clippath id="maplenouFlagClip">
+                <circle cx="32" cy="32" r="29"></circle>
+              </clippath>
+            </defs>
+            <g clip-path="url(#maplenouFlagClip)">
+              <rect width="64" height="64" fill="#006A4E"></rect>
+              <path d="M3 15h58v8H3zM3 31h58v8H3zM3 47h58v8H3z" fill="#FFCE00"></path>
+              <path d="M3 3h27v27H3z" fill="#D21034"></path>
+              <path d="m16.5 7.5 1.8 5.5h5.8l-4.7 3.4 1.8 5.5-4.7-3.4-4.7 3.4 1.8-5.5-4.7-3.4h5.8z" fill="#fff"></path>
+            </g>
+            <path d="M13 28h4l3 20h25l4-16H19" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M22 35h21M23 41h18" stroke="#FFCE00" stroke-width="2.4" stroke-linecap="round"></path>
+            <circle cx="23" cy="53" r="2.8" fill="#fff"></circle>
+            <circle cx="42" cy="53" r="2.8" fill="#fff"></circle>
+          </svg>
+          <span class="brand-name">
+            <b>Maplenou</b>
+            <small>Acheter local, simplement</small>
+          </span>
+        </a>
+        <nav class="nav" id="mainNav" aria-label="Navigation principale">
+          <a href="#marche">Le marché</a>
+          <a href="#categories">Catégories</a>
+          <a href="#vendeurs">Vendre sur Maplenou</a>
+          <a href="#comment">Comment ça marche</a>
+        </nav>
+        <div class="head-actions">
+          <button type="button" id="customerAccountOpen" class="mini-action secondary customer-account-button" aria-label="Mon compte : se connecter ou créer un compte">Mon compte</button>
+          <button class="session-logout" id="headerLogout" type="button" hidden="">Se déconnecter</button>
+          <form class="search" id="searchForm" role="search">
+            <label class="sr-only" for="searchInput">Rechercher un produit</label>
+            <input id="searchInput" type="search" placeholder="Un produit, un artisan…">
+            <button type="submit" aria-label="Rechercher">⌕</button>
+          </form>
+          <button class="icon-btn" id="cartOpen" aria-label="Ouvrir le panier" type="button">
+            <svg class="cart-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 6H6"></path>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <a class="btn sell-short" href="#vendeurs">Devenir vendeur <span>↗</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" type="button">☰</button>
+        </div>
+      </div>
+    </header>
+    <main id="marketHome">
+      <section class="hero" id="accueil">
+        <div class="wrap hero-in">
+          <div>
+            <span class="eyebrow">Le meilleur de nos régions</span>
+            <h1>Le goût d’ici.<br>La fierté de <em>chez nous.</em>
+            </h1>
+            <p>Des produits choisis auprès de producteurs et d’artisans locaux. Explorez leurs histoires, trouvez vos coups de cœur et commandez en quelques gestes.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#marche">Explorer le marché <span>→</span>
+              </a>
+              <a class="btn light" href="#vendeurs">Je suis vendeur</a>
+            </div>
+            <div class="hero-note">
+              <span>ƒle nú</span>
+              <span>Une expression éwé pour « acheter quelque chose ».</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Productrice et marché local au Togo">
+            <img class="hero-photo" src="hero-maplenou.jpg" alt="Une productrice présente ses produits au marché local">
+            <div class="float-card top">
+              <span class="float-dot">✦</span>
+              <b>Du producteur à vous</b>
+              <small>Des rencontres qui ont du goût</small>
+            </div>
+            <div class="float-card bottom">
+              <b>Nos savoir-faire, à portée de main</b>
+              <small>Aliments · Artisanat · Créations</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="trust" aria-label="Les engagements de Maplenou">
+        <div class="wrap trust-in">
+          <div class="trust-item">
+            <span class="trust-icon">⌂</span>
+            <div>
+              <b>Des vendeurs d’ici</b>
+              <small>Producteurs &amp; artisans locaux</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">♡</span>
+            <div>
+              <b>Des achats qui soutiennent</b>
+              <small>La créativité et l’économie locale</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✦</span>
+            <div>
+              <b>Des produits avec une histoire</b>
+              <small>Chaque boutique a son savoir-faire</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">↗</span>
+            <div>
+              <b>Un parcours tout simple</b>
+              <small>Du catalogue à la commande</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="territory-band" aria-label="Régions du Togo proposées dans les filtres du marché">
+        <div class="wrap territory-in">
+          <span class="territory-title">Un marché à l’image des territoires</span>
+          <div class="territory-list">
+            <span>Maritime</span>
+            <span>Plateaux</span>
+            <span>Centrale</span>
+            <span>Kara</span>
+            <span>Savanes</span>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="categories">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">À chacun ses envies</div>
+              <h2>Explorer par univers</h2>
+              <p class="section-desc">Des trouvailles gourmandes et des pièces façonnées avec soin.</p>
+            </div>
+            <a href="#marche" class="text-link">Voir tout le marché →</a>
+          </div>
+          <div class="categories" id="categoryTiles">
+            <button class="category" data-category="Alimentation" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Produits d’épicerie locale et spécialités togolaises" style="left:-0%;top:-0%">
+              </span>
+              <span>
+                <b>Épicerie locale</b>
+                <small>Les goûts de chez nous</small>
+              </span>
+            </button>
+            <button class="category" data-category="Beauté &amp; soin" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Produits locaux de beauté et de soin fabriqués au Togo" style="left:-100%;top:-0%">
+              </span>
+              <span>
+                <b>Beauté &amp; soin</b>
+                <small>Naturellement bien</small>
+              </span>
+            </button>
+            <button class="category" data-category="Mode &amp; textile" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Tissus, vêtements et créations textiles de producteurs togolais" style="left:-200%;top:-0%">
+              </span>
+              <span>
+                <b>Mode &amp; textile</b>
+                <small>Des étoffes vivantes</small>
+              </span>
+            </button>
+            <button class="category" data-category="Maison &amp; artisanat" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Objets artisanaux et créations pour la maison fabriqués localement" style="left:-300%;top:-0%">
+              </span>
+              <span>
+                <b>Maison &amp; artisanat</b>
+                <small>Fait main, fait avec cœur</small>
+              </span>
+            </button>
+            <button class="category" data-category="Boissons" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Boissons et produits locaux du terroir togolais" style="left:-300%;top:-100%">
+              </span>
+              <span>
+                <b>Boissons &amp; saveurs</b>
+                <small>À savourer doucement</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="market" id="marche">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">LE MARCHÉ LOCAL</div>
+              <h2>Les coups de cœur du marché</h2>
+              <p class="section-desc">Des produits du terroir et des créations façonnées au Togo.</p>
+            </div>
+            <a href="#vendeurs" class="text-link">Présenter mes produits →</a>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="Tous" type="button">Tout découvrir</button>
+            <button class="filter" data-filter="Alimentation" type="button">Épicerie</button>
+            <button class="filter" data-filter="Beauté &amp; soin" type="button">Soin</button>
+            <button class="filter" data-filter="Mode &amp; textile" type="button">Textile</button>
+            <button class="filter" data-filter="Maison &amp; artisanat" type="button">Artisanat</button>
+            <button class="filter" data-filter="Boissons" type="button">Boissons</button>
+            <div class="geo-filters">
+              <select class="sort" id="regionFilter" aria-label="Filtrer par région" title="Région">
+                <option value="">Toutes les régions</option>
+                <option>Maritime</option>
+                <option>Plateaux</option>
+                <option>Centrale</option>
+                <option>Kara</option>
+                <option>Savanes</option>
+              </select>
+              <select class="sort" id="cityFilter" aria-label="Filtrer par localité du vendeur" title="Ville ou localité">
+                <option value="">Toutes les localités</option>
+                <option>Lomé</option>
+                <option>Kpalimé</option>
+                <option>Atakpamé</option>
+                <option>Sokodé</option>
+                <option>Kara</option>
+                <option>Dapaong</option>
+                <option>Kovié</option>
+                <option>Tsévié</option>
+                <option>Agou</option>
+              </select>
+            </div>
+            <select class="sort" id="sortSelect" aria-label="Trier les produits">
+              <option value="featured">Trier : sélection Maplenou</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="newest">Derniers ajouts</option>
+              <option value="trending">Tendances</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <p class="demo-caption">Catalogue de démonstration : produits, prix et stocks fictifs. Les coordonnées de test des boutiques sont accessibles dans le ticket.</p>
+        </div>
+      </section>
+      <section class="seller-banner" id="vendeurs">
+        <div class="wrap">
+          <div class="seller-panel">
+            <div>
+              <div class="section-kicker">Vous créez, cultivez ou transformez ?</div>
+              <h2>Votre talent mérite<br>d’être découvert.</h2>
+              <p>Inscrivez votre activité, ajoutez vos produits et gérez vos annonces. 3 soumissions gratuites par jour ; après certification et abonnement confirmé, vos limites sont levées et vos produits peuvent être mis en avant.</p>
+            </div>
+            <div class="seller-actions">
+              <button class="btn" id="sellerOpen" type="button">Présenter ma boutique <span>→</span>
+              </button>
+              <button type="button" id="sellerPanelLogin" class="btn light">Déjà vendeur ? Se connecter</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="steps" id="comment">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Simple pour tout le monde</div>
+              <h2>Le local, en trois étapes</h2>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <article class="step">
+              <span class="step-num">01</span>
+              <h3>Découvrez</h3>
+              <p>Parcourez les produits et apprenez qui les fabrique, les cultive ou les transforme.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <h3>Choisissez</h3>
+              <p>Sélectionnez les produits d’une boutique et échangez avec le vendeur dans le chat, même sans compte.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <h3>Échangez</h3>
+              <p>Validez votre ticket simulé. Si nécessaire, contactez ensuite la boutique par téléphone ou WhatsApp.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="memberPage" class="member-page" hidden>
+  <div class="wrap"><a href="#marche" class="back-market">← Retour au marché</a>
+    <header class="member-banner"><div><p class="member-kicker" id="spaceRole"></p><h1 id="spaceName" tabindex="-1"></h1><p id="spaceSummary"></p></div><button class="btn light" type="button" id="spaceAction"></button></header>
+    <div class="workspace-grid"><nav id="spaceNav" aria-label="Rubriques du tableau de bord"></nav>
+      <section class="workspace-panel" aria-labelledby="spaceHeading"><h2 id="spaceHeading" tabindex="-1"></h2><div id="buyerWorkspace" hidden></div><div id="sellerWorkspaceBody" hidden></div></section></div>
+  </div>
+</main>
+<footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">Maplenou</div>
+            <p>Le marché en ligne qui rapproche les produits locaux, celles et ceux qui les créent et celles et ceux qui les aiment.</p>
+          </div>
+          <div>
+            <h4>Découvrir</h4>
+            <div class="footer-links">
+              <a href="#marche">Le marché</a>
+              <a href="#categories">Nos univers</a>
+              <a href="#comment">Comment ça marche</a>
+              <button class="footer-button" id="accountHubFooter" type="button">Mon compte / espace vendeur</button>
+              <button class="footer-button" id="adminOpen" type="button">Administration</button>
+              <button class="footer-button" type="button" id="maplenouReset">Mode démonstration · Réinitialiser</button>
+              <button class="footer-button" type="button" data-legal-open="terms">CGU / CGV</button>
+              <button class="footer-button" type="button" data-legal-open="privacy">Protection des données personnelles</button>
+              <button class="footer-button" type="button" data-policy-open="notice">Mentions légales</button>
+              <button class="footer-button" type="button" data-policy-open="criteria">Critères de vérification des vendeurs</button>
+            </div>
+          </div>
+          <div>
+            <h4>Pour les vendeurs</h4>
+            <div class="footer-links">
+              <a href="#vendeurs">Présenter ma boutique</a>
+              <a href="mailto:contact@maplenou.tg">Contact : contact@maplenou.tg</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maplenou — maquette de projet universitaire.</span>
+          <span class="ewe-note">ƒle nú · Acheter local, soutenir nos talents.</span>
+        </div>
+      </div>
+    </footer>
+    <dialog class="drawer cart-dialog" id="cartDrawer" aria-label="Panier">
+      <div class="drawer-head">
+        <h2>Votre panier <span style="font:12px var(--sans);color:var(--muted)" id="cartSubCount">(0)</span>
+        </h2>
+        <button class="close" id="cartClose" aria-label="Fermer le panier" type="button">×</button>
+      </div>
+      <div class="cart-lines" id="cartLines"></div>
+      <div class="cart-total">
+        <div class="total-row">
+          <span>Total indicatif</span>
+          <span id="cartTotal">0 FCFA</span>
+        </div>
+        <div class="cart-extra">
+          <button class="report-link" id="cartChat" disabled type="button">Discuter avec la boutique</button>
+          <button class="report-link" id="cartHistory" type="button">Mes tickets et discussions</button>
+        </div>
+        <button class="btn" id="checkoutOpen" disabled type="button">Continuer ma commande</button>
+        <small>Un panier et un ticket par boutique.</small>
+      </div>
+    </dialog>
+    <dialog id="checkoutDialog">
+      <div class="modal-head">
+        <h2>Finaliser la commande</h2>
+        <button class="close" data-close="checkoutDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="checkoutForm">
+        <div class="field">
+          <label for="buyerName">Votre nom</label>
+          <input id="buyerName" name="name" required="" autocomplete="name" placeholder="Ex. Akouvi Afi">
+        </div>
+        <div class="field">
+          <label for="buyerPhone">Téléphone</label>
+          <input id="buyerPhone" name="phone" required="" inputmode="tel" autocomplete="tel" placeholder="Ex. 90 00 00 00">
+        </div>
+        <div class="field">
+          <label for="buyerArea">Ville / quartier</label>
+          <input id="buyerArea" name="area" required="" placeholder="Ex. Lomé, Agoè">
+        </div>
+        <div class="field">
+          <label for="receiveMode">Mode de réception souhaité</label>
+          <select id="receiveMode" name="mode">
+            <option>À convenir avec le vendeur</option>
+            <option>Retrait</option>
+            <option>Livraison (à confirmer)</option>
+          </select>
+        </div>
+        <p class="form-note">Choisissez la réception et le paiement simulé pour obtenir votre ticket. Aucun débit réel.</p>
+        <p class="customer-checkout-note">Commande possible sans compte. Le ticket et les messages restent enregistrés sur cet appareil.</p>
+        <div class="field">
+          <label for="paymentMode">Mode de paiement (simulation uniquement)</label>
+          <select id="paymentMode" name="payment">
+            <option value="Mixx by Yas">Mixx by Yas — simulation</option>
+            <option value="Flooz">Flooz — simulation</option>
+            <option value="Paiement à la livraison">Paiement à la livraison</option>
+          </select>
+          <small>Aucun paiement réel ni débit ne sera effectué.</small>
+        </div>
+        <button type="button" class="mini-action secondary" id="checkoutChat">Discuter avec la boutique</button>
+        <button class="btn" type="submit">Valider et obtenir mon ticket</button>
+      </form>
+      <div id="orderSuccess" class="success" hidden=""></div>
+    </dialog>
+    <dialog class="market-modal" id="shopDialog" aria-labelledby="shopTitle">
+      <div class="modal-head">
+        <h2 id="shopTitle">Boutique</h2>
+        <button type="button" class="close" data-close="shopDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="shopBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="itemDialog" aria-labelledby="itemTitle">
+      <div class="modal-head">
+        <h2 id="itemTitle">Fiche produit</h2>
+        <button type="button" class="close" data-close="itemDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="itemBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="ticketDialog" aria-labelledby="ticketTitle">
+      <div class="modal-head">
+        <h2 id="ticketTitle">Ticket Maplenou</h2>
+        <button type="button" class="close" data-close="ticketDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="ticketBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="ticketsDialog" aria-labelledby="ticketsTitle">
+      <div class="modal-head">
+        <h2 id="ticketsTitle">Mes tickets et discussions</h2>
+        <button type="button" class="close" data-close="ticketsDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="ticketsBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="switchDialog" aria-labelledby="switchTitle">
+      <div class="modal-head">
+        <h2 id="switchTitle">Changer de boutique ?</h2>
+        <button type="button" class="close" data-close="switchDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="switchText"></p>
+        <div id="switchChoices"></div>
+        <button type="button" class="mini-action secondary" data-close="switchDialog">Garder le panier actuel</button>
+      </div>
+    </dialog>
+    <dialog class="market-modal" id="chatDialog" aria-labelledby="chatTitle">
+      <div class="modal-head">
+        <h2 id="chatTitle">Discussion</h2>
+        <button type="button" class="close" data-close="chatDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-note" id="chatContext"></p>
+        <div id="chatMessages" class="chat-log" role="log" aria-live="polite"></div>
+        <form id="chatForm" class="form">
+          <label for="chatMessage">Votre message</label>
+          <textarea id="chatMessage" required="" maxlength="1000" rows="2"></textarea>
+          <button class="btn" type="submit">Envoyer dans la démo</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="market-modal" id="demoAdminDialog" aria-labelledby="demoAdminTitle">
+      <div class="modal-head">
+        <h2 id="demoAdminTitle">Administration de démonstration</h2>
+        <button type="button" class="close" data-close="demoAdminDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Simulation dans ce navigateur. En production, l’authentification et le contrôle des rôles doivent être assurés côté serveur.</p>
+        <form class="form" id="demoAdminForm">
+          <p>Accès démo : <b>admin / admin</b>
+          </p>
+          <label class="field">Identifiant<input name="login" required="" autocomplete="off">
+          </label>
+          <label class="field">Mot de passe<input name="password" type="password" required="" autocomplete="off" maxlength="256">
+          </label>
+          <p id="demoAdminError" role="status"></p>
+          <button class="btn">Ouvrir la modération locale</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="productDialog">
+      <div class="modal-head">
+        <h2>Ajouter un produit</h2>
+        <button class="close" data-close="productDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="productForm">
+        <div class="field">
+          <label for="productName">Nom du produit</label>
+          <input id="productName" name="name" required="" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="productCategory">Catégorie</label>
+          <select id="productCategory" name="category" required="">
+            <option>Alimentation</option>
+            <option>Beauté &amp; soin</option>
+            <option>Mode &amp; textile</option>
+            <option>Maison &amp; artisanat</option>
+            <option>Boissons</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productPrice">Prix en FCFA</label>
+          <input id="productPrice" name="price" type="number" min="1" required="">
+        </div>
+        <div class="field">
+          <label for="productPlace">Ville / localité</label>
+          <input id="productPlace" name="place" required="" maxlength="60">
+          <small>Ville / localité ; exemples : Lomé, Kpalimé, Atakpamé, Sokodé, Kara, Dapaong.</small>
+        </div>
+        <div class="field">
+          <label for="productRegion">Région économique</label>
+          <select id="productRegion" name="region" required="">
+            <option value="">Choisir une région</option>
+            <option>Maritime</option>
+            <option>Plateaux</option>
+            <option>Centrale</option>
+            <option>Kara</option>
+            <option>Savanes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productOrigin">Origine / matière première locale</label>
+          <input id="productOrigin" name="origin" required="" maxlength="160" placeholder="Ex. manioc d’Agou, karité local">
+        </div>
+        <div class="field">
+          <label for="productProducer">Producteur / coopérative</label>
+          <input id="productProducer" name="producer" required="" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="productStock">Stock disponible (unités)</label>
+          <input id="productStock" name="stock" type="number" min="0" value="1" required="">
+        </div>
+        <div class="field">
+          <label for="productDesc">Description</label>
+          <textarea id="productDesc" name="desc" required="" maxlength="500"></textarea>
+        </div>
+        <div class="field">
+          <label for="productImage">Photo du produit</label>
+          <input id="productImage" name="image" type="file" accept="image/*">
+          <small>Image compressée pour la démonstration dans ce navigateur.</small>
+        </div>
+        <p class="form-note">Chaque vendeur gratuit peut soumettre 3 fiches par jour. Les fiches restent en attente jusqu’à la validation de l’administrateur.</p>
+        <button class="btn" type="submit">Soumettre à la modération</button>
+      </form>
+    </dialog>
+    <dialog id="reportDialog">
+      <div class="modal-head">
+        <h2>Signaler une annonce</h2>
+        <button class="close" data-close="reportDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="reportForm">
+        <input type="hidden" name="productId">
+        <div class="field">
+          <label for="reportReason">Motif</label>
+          <select id="reportReason" name="reason">
+            <option>Informations trompeuses</option>
+            <option>Prix incohérent</option>
+            <option>Produit potentiellement interdit</option>
+            <option>Suspicion d’arnaque</option>
+            <option>Autre incohérence</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reportDetails">Détails (facultatif)</label>
+          <textarea id="reportDetails" name="details" maxlength="500"></textarea>
+        </div>
+        <p class="form-note">Le signalement sera visible dans l’espace de modération de cette maquette.</p>
+        <button class="btn" type="submit">Envoyer le signalement</button>
+      </form>
+    </dialog>
+    <dialog id="adminDialog">
+      <div class="modal-head">
+        <h2>Modération Maplenou</h2>
+        <button class="close" data-close="adminDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <div class="admin-content" id="adminContent"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
+      <div class="modal-head">
+        <h2 id="termsTitle">Conditions d’utilisation et de vente — projet</h2>
+        <button class="close" data-legal-close="termsDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Projet pédagogique : brouillon à faire valider juridiquement et à compléter avant une activité réelle.</p>
+      <h3>1. Rôle de Maplenou</h3>
+      <p>Maplenou met en relation acheteurs et vendeurs. Chaque vendeur reste responsable de son identité, de l’exactitude des annonces, de la disponibilité, des prix, de la conformité et de la livraison. Un badge Maplenou ne vaut pas certification délivrée par une autorité publique.</p>
+      <h3>2. Commandes et paiement</h3>
+      <p>Le panier prépare une demande de commande. Disponibilité, retrait ou livraison et paiement sont à confirmer avec le vendeur. Mixx by Yas, Flooz et paiement à la livraison sont ici simulés : aucune transaction réelle n’a lieu.</p>
+      <h3>3. Informations à compléter</h3>
+      <p>Avant mise en service, renseigner l’identité juridique de l’éditeur, son adresse et contacts, les modalités de réclamation, frais, livraison, retour et remboursement, ainsi que les obligations applicables aux vendeurs. Référence de travail : loi togolaise n° 2017-007 du 22 juin 2017 relative aux transactions électroniques.</p>
+      <p>
+        <a href="https://jo.gouv.tg/sites/default/files/JO/JOS_07_07_2017-62E%20ANNEE%20N%C2%B021%20QUARTO.pdf#page=16" target="_blank" rel="noopener">Journal officiel — loi n° 2017-007</a>
+      </p>
+    </dialog>
+    <dialog class="legal-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+      <div class="modal-head">
+        <h2 id="privacyTitle">Politique de confidentialité — maquette</h2>
+        <button class="close" data-legal-close="privacyDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Brouillon pédagogique : l’éditeur et le responsable de traitement doivent être identifiés ; validation IPDCP/juridique à effectuer avant collecte réelle.</p>
+      <h3>Données et stockage</h3>
+      <p>La démonstration peut conserver dans le navigateur les comptes acheteurs et vendeurs, les mots de passe sous forme hachée et salée, les discussions et tickets simulés, les compteurs de vues, références CFE/NIF/ATN saisies, annonces, stock, commandes, favoris et signalements. Ces informations restent dans le stockage local de ce navigateur et ne sont pas synchronisées entre visiteurs.</p>
+      <h3>Commandes et choix</h3>
+      <p>Les coordonnées et le récapitulatif d’achat ne sont transmis au vendeur que lorsque l’acheteur choisit d’ouvrir WhatsApp ou d’appeler. Les paiements affichés sont simulés. N’entrez pas de vrais identifiants, documents ou données sensibles dans la maquette.</p>
+      <h3>Effacement et droits</h3>
+      <p>Le bouton « Mode démonstration · Réinitialiser » efface les données Maplenou du navigateur. Avant exploitation réelle, préciser les finalités, base juridique, destinataires, conservation, sécurité, contact et modalités d’exercice des droits auprès de l’IPDCP.</p>
+      <p>Référence : loi n° 2019-014 du 29 octobre 2019 relative à la protection des données à caractère personnel.</p>
+      <p>
+        <a href="https://jo.gouv.tg/sites/default/files/JO/JOS_29_10_2019-64E%20ANNEE%20N%C2%B026%20TER.pdf#page=1" target="_blank" rel="noopener">Journal officiel — loi n° 2019-014</a> · <a href="https://ipdcp.tg/" target="_blank" rel="noopener">IPDCP</a>
+      </p>
+    </dialog>
+    <dialog class="legal-dialog" id="noticeDialog" aria-labelledby="noticeTitle">
+      <div class="modal-head">
+        <h2 id="noticeTitle">Mentions légales — projet pédagogique</h2>
+        <button class="close" data-policy-close="noticeDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Brouillon à compléter et à faire valider avant une mise en service réelle.</p>
+      <h3>Éditeur du service</h3>
+      <p>Maplenou est une maquette universitaire consacrée à la promotion des produits locaux au Togo. Le nom légal de l’éditeur, son adresse, ses contacts et son numéro d’immatriculation ne sont pas renseignés dans cette démonstration et devront être ajoutés avant toute exploitation.</p>
+      <h3>Hébergement et responsabilité</h3>
+      <p>Les coordonnées de l’hébergeur, les modalités de modération, de réclamation et de retrait d’annonce devront être précisées avant publication commerciale. Les annonces et vendeurs du catalogue de démonstration sont fictifs.</p>
+      <p>Les CGU/CGV et la politique de confidentialité sont des projets de travail, pas des avis juridiques ni une attestation de conformité.</p>
+    </dialog>
+    <dialog class="legal-dialog" id="criteriaDialog" aria-labelledby="criteriaTitle">
+      <div class="modal-head">
+        <h2 id="criteriaTitle">Critères de vérification des vendeurs</h2>
+        <button class="close" data-policy-close="criteriaDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Contrôle manuel simulé par l’administrateur : aucun registre public n’est interrogé automatiquement.</p>
+      <h3>Vendeur</h3>
+      <ul>
+        <li>Identité et coordonnées cohérentes, avec confirmation du contact.</li>
+        <li>Numéros CFE et NIF déclarés, à contrôler auprès des organismes compétents avant une vraie certification.</li>
+        <li>Activité, localité et origine locale décrites de façon cohérente ; signalements examinés par l’administrateur.</li>
+      </ul>
+      <h3>Produit et qualité</h3>
+      <ul>
+        <li>Origine et matière première précisées, avec producteur ou coopérative identifiés.</li>
+        <li>Disponibilité et description conformes à l’annonce.</li>
+        <li>Référence de certificat ATN ou pièces sanitaires examinées lorsqu’elles s’appliquent ; une saisie déclarative n’est pas une validation.</li>
+      </ul>
+      <p>Les badges « Vendeur vérifié » et « Made in Togo » sont des repères de la maquette. Ils ne remplacent ni une certification officielle, ni une autorisation sanitaire ou commerciale.</p>
+      <p>
+        <a href="https://service-public.gouv.tg/" target="_blank" rel="noopener">Démarches CFE sur service-public.gouv.tg</a> · <a href="https://togotax.otr.tg/" target="_blank" rel="noopener">Portail NIF de l’OTR</a>
+      </p>
+    </dialog>
+    <dialog id="accountHubDialog" class="member-access" aria-labelledby="accessTitle">
+  <div class="access-head"><div><p class="member-kicker">Mon compte Maplenou</p><h2 id="accessTitle">Se connecter</h2></div><button class="close" type="button" data-close="accountHubDialog" aria-label="Fermer">×</button></div>
+  <div class="access-main">
+    <div class="access-tabs" aria-label="Accès au compte"><button type="button" data-access-mode="login" aria-pressed="true">Connexion</button><button type="button" data-access-mode="signup" aria-pressed="false">Créer un compte</button></div>
+    <form id="memberLogin" class="member-form">
+      <label>E-mail ou téléphone<input name="identifier" autocomplete="username" autocapitalize="none" required maxlength="160" placeholder="Ex. nom@exemple.tg"></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button class="btn" type="submit">Se connecter</button>
+    </form>
+    <div id="accountRoles" hidden><p>Ces identifiants correspondent à deux espaces. Lequel souhaitez-vous ouvrir ?</p><div class="choice-grid"><button class="btn secondary" type="button" data-auth-role="buyer">Espace acheteur</button><button class="btn secondary" type="button" data-auth-role="seller">Espace vendeur</button></div></div>
+    <form id="memberSignup" class="member-form" hidden>
+      <fieldset class="role-options"><legend>Je crée un compte</legend><div class="choice-grid"><label><input type="radio" name="role" value="buyer" checked> Acheteur</label><label><input type="radio" name="role" value="seller"> Vendeur</label></div></fieldset>
+      <label>Nom complet<input name="name" required maxlength="80" autocomplete="name"></label>
+      <p class="input-help">Indiquez au moins un e-mail ou un téléphone pour vous reconnecter.</p>
+      <div class="input-pair"><label>Adresse e-mail<input name="email" type="email" maxlength="160" autocomplete="email"></label><label>Téléphone<input name="phone" type="tel" maxlength="22" autocomplete="tel" placeholder="Ex. +228 …"></label></div>
+      <div class="input-pair"><label>Mot de passe<input name="password" type="password" minlength="8" maxlength="256" required autocomplete="new-password"></label><label>Confirmer le mot de passe<input name="confirm" type="password" minlength="8" maxlength="256" required autocomplete="new-password"></label></div>
+      <small class="input-help">8 caractères minimum. Utilisez un mot de passe réservé à la démonstration.</small>
+      <fieldset id="buyerOptions" class="preference-box"><details><summary>Préférences e-mail facultatives</summary><label><input type="checkbox" name="promotions"> Offres et promotions</label><label><input type="checkbox" name="newProducts"> Nouveaux articles</label><label><input type="checkbox" name="consent"> J’accepte l’utilisation de mon e-mail pour ces préférences.</label></details></fieldset><fieldset id="sellerDetails" class="role-fields" disabled hidden><legend>Votre boutique</legend><label>Nom de la boutique<input name="shop" required maxlength="90"></label><div class="input-pair"><label>Ville ou localité<input name="locality" maxlength="60" placeholder="Ex. Kpalimé"></label><label>Catégorie<select name="category" id="shopCategory"><option>Alimentation</option>
+            <option>Beauté &amp; soin</option>
+            <option>Mode &amp; textile</option>
+            <option>Maison &amp; artisanat</option>
+            <option>Boissons</option>
+          </select></label></div><label>Votre savoir-faire<textarea name="story" maxlength="900" rows="2"></textarea></label><details id="formalization"><summary>Formalisation et références facultatives</summary><div class="form-extras"><div class="field">
+          <label for="sellerCfe">Numéro CFE / Carte Unique de Création d’Entreprise</label>
+          <input id="sellerCfe" name="cfeNumber" maxlength="80" autocomplete="off" placeholder="À renseigner pour la certification">
+        </div>
+        <div class="field">
+          <label for="sellerNif">Numéro d’Identification Fiscale (NIF)</label>
+          <input id="sellerNif" name="nif" maxlength="80" autocomplete="off" placeholder="À renseigner pour la certification">
+        </div>
+        <div class="field">
+          <label for="sellerAtn">Référence certificat qualité / norme ATN (facultatif)</label>
+          <input id="sellerAtn" name="atnCert" maxlength="100" autocomplete="off" placeholder="Référence ou numéro du certificat">
+        </div>
+        <label class="consent-line">
+          <input type="checkbox" name="formalizationHelp" value="yes" style="width:auto"> Je souhaite être orienté vers les démarches de formalisation.</label>
+        <div class="kyc-links">
+          <div class="kyc-links">
+            <a href="https://service-public.gouv.tg/service/62197bd433c0179346497cd0/creation-dissolution/creer-une-entreprise-personne-physique-entreprise-individuelle" target="_blank" rel="noopener">Formaliser une entreprise individuelle (CFE)</a> · <a href="https://service-public.gouv.tg/service/62197bd433c0179346497ce2/creation-dissolution/creer-une-societe" target="_blank" rel="noopener">Créer une société (CFE)</a>
+            <br>
+            <a href="https://togotax.otr.tg/" target="_blank" rel="noopener">Portail NIF de l’OTR</a> · <a href="https://www.iso.org/member/2143.html" target="_blank" rel="noopener">Informations sur l’ATN</a>
+          </div>
+        </div>
+        <p class="kyc-note">Maquette pédagogique : n’utilisez pas de vrais numéros CFE/NIF. Ces champs ne sont pas vérifiés auprès des organismes et seront enregistrés localement dans ce navigateur.</p>
+        </div></details></fieldset>
+      <button class="btn" type="submit">Créer mon compte</button>
+    </form>
+    <form id="memberLegacy" class="member-form" hidden><label>Ancien profil<select name="role"><option value="buyer">Acheteur</option><option value="seller">Vendeur</option></select></label><label>Identifiant déjà enregistré sur cet appareil<input name="identifier" required maxlength="160" autocomplete="username"></label><label>Nouveau mot de passe<input type="password" name="password" required minlength="8" maxlength="256" autocomplete="new-password"></label><label>Confirmer le mot de passe<input type="password" name="confirm" required minlength="8" maxlength="256" autocomplete="new-password"></label><button class="btn">Activer mon ancien profil</button></form>
+    <p id="accessFeedback" role="status" aria-live="polite"></p>
+    <button id="accessLegacy" class="shop-link" hidden type="button">Activer un ancien profil local</button>
+    <details id="accessDemo"><summary>Essayer avec un compte de démonstration</summary><p class="input-help">L’espace acheteur contient un ticket et une discussion d’exemple. L’espace vendeur contient un article à examiner.</p><div class="choice-grid"><button type="button" class="mini-action secondary" data-demo-role="buyer">Essayer l’espace acheteur</button><button type="button" class="mini-action secondary" data-demo-role="seller">Essayer l’espace vendeur</button></div></details>
+    <div class="local-note">Comptes et échanges enregistrés dans ce navigateur. La version partagée prévue utilisera Supabase et un contrôle des rôles côté serveur.</div>
+    <button type="button" data-account-guest class="shop-link">Continuer vers le marché</button>
+  </div>
+</dialog>
+<script type="module" src="./app.js?v=espaces1"></script>
+  </body>
 </html>

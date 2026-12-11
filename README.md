@@ -8,6 +8,15 @@ Marketplace pédagogique de produits locaux togolais. **Le goût d’ici. La fie
 
 Depuis le répertoire contenant `index.html`, lancer `python -m http.server 8000`, puis ouvrir <http://localhost:8000/> dans un navigateur moderne. Aucun paquet à installer ni étape de compilation. Les modules JavaScript et Web Crypto nécessitent un serveur local ou un hébergement HTTPS.
 
+## Accès aux espaces personnels
+
+Depuis **Mon compte**, ouvrez **Connexion** ou **Créer un compte**. La connexion par e-mail ou par téléphone ouvre directement le tableau de bord correspondant. Si deux profils utilisent les mêmes identifiants et le même mot de passe, choisissez l’espace à ouvrir. Une seule session acheteur ou vendeur est active à la fois. Les anciennes données sont conservées dans ce navigateur.
+
+Pour essayer la maquette, ouvrez **Essayer avec un compte de démonstration**. Le profil acheteur dispose d’un ticket et d’un échange. La boutique de démonstration possède une annonce à examiner, comptée dans le quota de sa première journée. Les exemples sont créés à la première utilisation de chaque profil. Les profils sans mot de passe des premières versions disposent d’un lien d’activation locale.
+
+- [Espace acheteur](https://pascalchirac.github.io/MAPLENOU/#compte/acheteur/apercu) · Tickets, discussions et profil.
+- [Espace vendeur](https://pascalchirac.github.io/MAPLENOU/#compte/vendeur/apercu) · Articles, stock, statistiques, messages, certification et abonnement.
+
 ## Parcours de démonstration
 
 | Parcours | Vérification |
@@ -25,10 +34,11 @@ Depuis le répertoire contenant `index.html`, lancer `python -m http.server 8000
 
 | Fichiers | Responsabilité |
 | --- | --- |
-| `index.html`, `maplenou.css`, `responsive.css` | Structure, identité visuelle, fenêtres de dialogue et mise en page mobile. |
+| `index.html`, `maplenou.css`, `responsive.css`, `comptes.css` | Structure, identité visuelle, fenêtres de dialogue et mise en page mobile. |
 | `data.js`, `state.js` | Exemples et accès centralisé au stockage, notification des changements, traitement des erreurs et synchronisation des onglets. |
 | `ui.js`, `app.js` | Échappement HTML, images, hachage et formatage, navigation, session, mise à jour des vues et réinitialisation. |
 | `catalog.js`, `commerce-ui.js` | Catalogue, filtres, boutiques, panier, discussions et tickets. |
+| `account-access.js`, `account-examples.js`, `workspace.js` | Connexion, inscription, données d’essai et navigation par rôle. |
 | `buyer-account.js`, `seller.js`, `moderation.js` | Accès acheteur, tableau vendeur et décisions du modérateur. |
 
 ## Périmètre universitaire
