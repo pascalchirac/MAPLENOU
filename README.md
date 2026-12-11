@@ -1,41 +1,43 @@
-# Maplenou - marketplace de produits locaux
+# Maplenou · ƒle nú
 
-Maquette universitaire pour mettre en relation acheteurs et producteurs, artisans et commerçants locaux.
+Marketplace pédagogique de produits locaux togolais. **Le goût d’ici. La fierté de chez nous.**
 
-## Fonctionnalités de démonstration
+[Ouvrir la démonstration sur GitHub Pages](https://pascalchirac.github.io/MAPLENOU/)
 
-- Recherche, filtres par catégorie, région et ville, tri, favoris et panier sans compte acheteur.
-- Fiche vendeur avec références CFE, NIF et ATN, accompagnement vers les démarches officielles, et contrôle simulé par l’administrateur.
-- Fiches produits avec origine, producteur / coopérative, région, ville, stock déclaré, demande de devis B2B et parcours WhatsApp.
-- Simulation visuelle de paiement Mixx by Yas, Flooz ou paiement à la livraison, avec reçu horodaté sans transaction.
-- Modales de CGU / CGV et de confidentialité, ainsi qu’un bouton de réinitialisation de la démonstration.
-- Publication automatique GitHub Pages depuis la branche main.
+## Lancer le site
 
-## Limites
+Depuis le répertoire contenant `index.html`, lancer `python -m http.server 8000`, puis ouvrir <http://localhost:8000/> dans un navigateur moderne. Aucun paquet à installer ni étape de compilation. Les modules JavaScript et Web Crypto nécessitent un serveur local ou un hébergement HTTPS.
 
-Cette maquette ne constitue pas un service de paiement et ne vérifie pas réellement les pièces CFE, NIF ou qualité. Ne saisissez pas de vrais identifiants. Les profils, annonces, commandes, stocks et signalements restent enregistrés dans le navigateur et ne sont pas synchronisés entre visiteurs. Sur GitHub Pages, la modération admin / admin agit uniquement sur les données de ce navigateur. La vérification de session serveur reste distincte sur l’hébergement privé. Les textes juridiques sont des brouillons pédagogiques, à faire valider avant toute exploitation réelle.
+## Parcours de démonstration
 
-Le site est republie automatiquement apres chaque mise a jour de la branche main.
+| Parcours | Vérification |
+| --- | --- |
+| Marché | Rechercher un produit, filtrer par catégorie, région et localité, puis trier par prix. Ouvrir la fiche pour compter une vue et le nom du vendeur pour voir ses articles disponibles. |
+| Panier invité | Ajouter les deux formats de miel de **Ferme Démo Kovié**. Modifier une quantité et tenter d’ajouter le savon de l’**Atelier Démo Afi**. Tester les deux choix de changement de boutique. |
+| Discussion et commande | Dans le panier, échanger un message. Choisir le retrait ou la livraison et un paiement simulé. Contrôler la boutique, les lignes, le total et l’heure sur le ticket. Retrouver la discussion depuis le ticket. |
+| Contact après commande | Sur un ticket de la ferme de Kovié, ouvrir **Autre moyen de contact**. Cocher puis décocher le consentement pour activer puis désactiver le lien WhatsApp. Le ticket du savon illustre une boutique sans numéro. |
+| Comptes | Créer un acheteur ou un vendeur depuis **Mon compte**. Vérifier l’identité dans l’en-tête, se déconnecter et revenir avec l’e-mail ou le numéro enregistré. |
+| Espace vendeur | Soumettre trois annonces, vérifier le quota du jour, demander la certification, puis l’abonnement après approbation. Suivre les consultations, ajouts et messages, corriger les stocks et consulter les motifs de rejet. |
+| Administration | Dans le pied de page, ouvrir **Administration** avec `admin` / `admin`. Valider le vendeur avant de publier son article, rejeter une autre fiche avec un motif et traiter un signalement. Vérifier les changements dans le catalogue et le tableau vendeur. |
+| Plusieurs onglets | Ouvrir la vitrine dans un second onglet du même profil. Mettre le stock d’un article publié à zéro depuis le tableau vendeur. La vitrine retire l’article et le panier ajuste sa quantité. |
 
+## Organisation du code
 
-## Évolutions du correctif
+| Fichiers | Responsabilité |
+| --- | --- |
+| `index.html`, `maplenou.css`, `responsive.css` | Structure, identité visuelle, fenêtres de dialogue et mise en page mobile. |
+| `data.js`, `state.js` | Exemples et accès centralisé au stockage, notification des changements, traitement des erreurs et synchronisation des onglets. |
+| `ui.js`, `app.js` | Échappement HTML, images, hachage et formatage, navigation, session, mise à jour des vues et réinitialisation. |
+| `catalog.js`, `commerce-ui.js` | Catalogue, filtres, boutiques, panier, discussions et tickets. |
+| `buyer-account.js`, `seller.js`, `moderation.js` | Accès acheteur, tableau vendeur et décisions du modérateur. |
 
-- Le haut de page signale explicitement les limites pédagogiques de la maquette.
-- Les métadonnées de partage et l’URL canonique sont renseignées ; le favicon suit le chemin relatif adapté à GitHub Pages.
-- Le panier utilise un seul gestionnaire de validation, refuse un panier vide et conserve l’historique local d’un acheteur connecté.
-- L’adresse de contact fictive en `.example` est retirée.
+## Périmètre universitaire
 
-## Avant une mise en production
+Les comptes, discussions, commandes et décisions de modération sont conservés dans le LocalStorage de ce navigateur. Des onglets de même origine et du même profil retrouvent les mêmes données. Les autres visiteurs disposent de leur propre démonstration. **Mode démonstration · Réinitialiser** restaure les exemples et efface les données locales Maplenou.
 
-Brancher l’authentification et les données à un backend (par exemple Supabase), définir des règles RLS, déplacer quotas et modération côté serveur, configurer une adresse de contact réelle, puis faire valider les textes légaux. GitHub Pages héberge uniquement les fichiers statiques et ne fournit pas l’API d’administration.
+Les mots de passe de démo utilisent SHA-256 avec un sel aléatoire par compte. Les badges sont simulés, sans vérification officielle CFE, OTR ou ATN. Les options Mixx by Yas, Flooz et paiement à la livraison n’entraînent aucun débit. L’appel et WhatsApp sont des actions externes facultatives du ticket. La ferme de Kovié utilise le numéro de test fourni pour le projet.
 
-## Parcours de compte
+Une mise en production nécessitera notamment Supabase Auth, une base PostgreSQL partagée, des politiques d’accès vérifiées côté serveur et une passerelle de paiement opérationnelle.
 
-L’en-tête propose un point d’entrée unique « Mon compte ». L’utilisateur choisit ensuite l’espace acheteur ou vendeur ; l’accès vendeur direct reste disponible dans la section dédiée. L’achat sans compte reste possible.
+Contact : [contact@maplenou.tg](mailto:contact@maplenou.tg)
 
-Les boutons Google et Facebook sont visibles mais désactivés tant que les applications OAuth et les URL de redirection ne sont pas configurées dans Supabase. Les profils et historiques de la maquette restent enregistrés localement dans le navigateur.
-## Boutique, panier et ticket
-
-Les boutiques d’exemple partagent la ligne de démonstration Maplenou. Chaque commande regroupe les articles d’une seule boutique. Un changement de boutique demande confirmation. Après validation, le ticket et sa discussion restent consultables depuis le panier ou l’espace acheteur. Le vendeur répond depuis son tableau de bord dans le même navigateur. Les réponses des boutiques fictives sont identifiées comme simulées.
-
-Les comptes acheteur et vendeur utilisent un e-mail ou un téléphone et un mot de passe de démonstration (sel aléatoire et SHA-256). Le contrôle des identités, des rôles et des quotas doit être fait côté serveur en production.

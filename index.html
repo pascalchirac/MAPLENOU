@@ -1,206 +1,828 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#174b38">
-  <meta name="description" content="Maplenou, le marché en ligne qui rapproche producteurs, artisans et acheteurs autour des produits locaux.">
-  <meta property="og:title" content="Maplenou — Acheter local, simplement">
-  <meta property="og:description" content="Découvrez les produits de nos producteurs et artisans locaux.">
-  <link rel="canonical" href="https://pascalchirac.github.io/MAPLENOU/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://pascalchirac.github.io/MAPLENOU/">
-  <meta property="og:image" content="https://pascalchirac.github.io/MAPLENOU/hero-maplenou.jpg">
-  <meta property="og:image:alt" content="Marché local Maplenou au Togo">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Maplenou — Acheter local, simplement</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <style>
-    :root{--forest:#174b38;--forest2:#0c382a;--leaf:#9eba67;--lime:#d9e6a4;--cream:#f6f3ea;--paper:#fffdf8;--ink:#1f3028;--muted:#69776e;--line:#e7e6dc;--orange:#df754f;--gold:#e4b25f;--shadow:0 18px 55px rgba(25,54,39,.09);--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 var(--sans)}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e3ad52;outline-offset:3px}a{color:inherit;text-decoration:none}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.announcement{background:var(--forest2);color:#f7f5eb;text-align:center;padding:7px 16px;font-size:11px;letter-spacing:.04em}.announcement strong{color:var(--lime);font-weight:750}.header{position:sticky;top:0;z-index:15;background:rgba(246,243,234,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,221,207,.75)}.head-in{height:78px;display:flex;align-items:center;gap:35px}.brand{display:inline-flex;align-items:center;gap:10px;min-width:183px}.brand svg{width:42px;height:42px}.brand-name{display:grid;line-height:1}.brand-name b{font-size:23px;letter-spacing:-1.3px;color:var(--forest);font-weight:850}.brand-name small{font-size:9px;color:var(--muted);letter-spacing:.11em;text-transform:uppercase;margin-top:5px}.nav{display:flex;align-items:center;gap:25px;margin-right:auto}.nav a{font-size:13px;font-weight:680;color:#55675c;transition:color .2s}.nav a:hover{color:var(--forest)}.head-actions{display:flex;align-items:center;gap:10px}.search{position:relative;width:230px}.search input{width:100%;height:42px;border:1px solid var(--line);background:#fffdf8;border-radius:99px;padding:0 39px 0 15px;font-size:12px;color:var(--ink)}.search button{position:absolute;right:7px;top:6px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--forest);font-size:18px}.icon-btn{position:relative;background:transparent;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;color:var(--forest);font-size:18px}.cart-count{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--orange);color:white;font-size:10px;line-height:18px;font-weight:800}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:45px;padding:0 19px;border:1px solid var(--forest);border-radius:999px;background:var(--forest);color:white;font-size:12px;font-weight:760;transition:transform .18s,background .18s,box-shadow .18s}.btn:hover{background:var(--forest2);transform:translateY(-1px);box-shadow:0 8px 22px #174b382c}.btn.light{background:transparent;color:var(--forest);border-color:#bfcbbd}.btn.light:hover{background:#fffdf8}.menu-toggle{display:none;border:1px solid var(--line);background:transparent;border-radius:50%;width:42px;height:42px;color:var(--forest);font-size:19px}
-    .hero{position:relative;overflow:hidden;background:var(--forest);color:#fbf8ed}.hero:before{content:"";position:absolute;width:690px;height:690px;right:-150px;top:-320px;border-radius:50%;background:radial-gradient(circle at 46% 55%,#bed18a 0 7%,#789b5c 7.5% 15%,#456f4c 15.5% 34%,#285a40 34.5% 52%,transparent 52.5%);opacity:.9}.hero:after{content:"";position:absolute;width:280px;height:280px;left:-90px;bottom:-180px;border-radius:50%;background:radial-gradient(circle,#db8d5c 0 25%,#bc654a 26% 55%,transparent 56%);opacity:.65}.hero-in{position:relative;z-index:1;min-height:500px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding:58px 0 62px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d8e6a1;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:800}.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}.hero h1{font:500 clamp(43px,5.3vw,70px)/1.04 var(--serif);letter-spacing:-2.4px;max-width:650px;margin:20px 0 17px}.hero h1 em{color:#c8d997;font-style:italic}.hero p{max-width:470px;color:#d6e0d4;font-size:15px;margin:0 0 26px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap}.hero .btn{min-height:49px;padding:0 22px}.hero .btn.light{border-color:#718a73;color:#fffdf6}.hero .btn.light:hover{background:#ffffff14}.hero-note{display:flex;align-items:center;gap:8px;margin-top:24px;color:#d6e0d4;font-size:11px}.hero-note span:first-child{color:#d9e6a4;font-size:17px}.hero-visual{height:370px;position:relative;display:grid;place-items:center}.market-sun{width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 47% 42%,#d5df9b 0 7%,#a4bd78 7.5% 20%,#688c5d 20.5% 44%,#376d4b 44.5% 66%,#244d39 66.5%);position:absolute;right:7%;top:15px;box-shadow:0 30px 80px #071d1555}.market-basket{position:absolute;width:250px;height:171px;right:15%;top:116px;border-radius:25px 25px 65px 65px;background:linear-gradient(145deg,#f1c780,#d49b50);border:5px solid #f8d79a;transform:rotate(-7deg);box-shadow:0 24px 48px #08291c55}.market-basket:before{content:"";position:absolute;left:29px;right:29px;top:-82px;height:94px;border:13px solid #dca85d;border-bottom:0;border-radius:100px 100px 0 0}.basket-weave{position:absolute;inset:18px 0 14px;background:repeating-linear-gradient(0deg,transparent 0 22px,#b87a3d 23px 28px),repeating-linear-gradient(90deg,transparent 0 26px,#b87a3d 27px 31px);opacity:.52;border-radius:0 0 55px 55px}.fruit{position:absolute;z-index:2;font-size:66px;filter:drop-shadow(0 8px 4px #3c3b2833)}.fruit.one{top:55px;right:24%;transform:rotate(-15deg)}.fruit.two{top:72px;right:51%;font-size:60px;transform:rotate(9deg)}.fruit.three{top:38px;right:39%;font-size:56px;transform:rotate(-8deg)}.float-card{position:absolute;z-index:3;background:#fffcf3;color:var(--ink);border-radius:15px;padding:12px 15px;box-shadow:0 16px 40px #061d1550;font-size:11px}.float-card b{display:block;font-size:12px;color:var(--forest)}.float-card small{color:var(--muted)}.float-card.top{left:5%;top:25px}.float-card.bottom{right:1%;bottom:16px}.float-dot{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7efce;color:var(--forest);margin-right:7px;vertical-align:middle}
-    .trust{background:#fffdf8;border-bottom:1px solid var(--line)}.trust-in{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0;gap:18px}.trust-item{display:flex;align-items:center;gap:12px;padding-left:18px;border-left:1px solid var(--line)}.trust-item:first-child{border-left:0;padding-left:0}.trust-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#eaf0dc;color:var(--forest);font-size:19px}.trust-item b{display:block;font-size:12px;color:var(--forest)}.trust-item small{display:block;color:var(--muted);font-size:10px;margin-top:1px}
-    .section{padding:70px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#8d9e6a;font-weight:800;margin-bottom:7px}.section h2{font:500 clamp(30px,3.5vw,42px)/1.1 var(--serif);letter-spacing:-1px;color:var(--forest);margin:0}.section-desc{color:var(--muted);font-size:12px;max-width:410px;margin:9px 0 0}.text-link{color:var(--forest);font-size:12px;font-weight:800;border-bottom:1px solid #a8ba83;padding-bottom:3px;white-space:nowrap}.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category{border:1px solid var(--line);border-radius:18px;background:#fffdf8;padding:16px 16px 14px;min-height:156px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s;text-align:left;color:var(--ink)}.category:hover,.category.active{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b8c999}.category-illustration{height:77px;display:grid;place-items:center;border-radius:13px;font-size:42px}.category:nth-child(1) .category-illustration{background:#eef0d9}.category:nth-child(2) .category-illustration{background:#f7e6d1}.category:nth-child(3) .category-illustration{background:#e5eee4}.category:nth-child(4) .category-illustration{background:#f4e4dd}.category:nth-child(5) .category-illustration{background:#e9e7d7}.category b{font-size:12px;display:block;margin-top:10px}.category small{font-size:10px;color:var(--muted)}
-    .market{background:#fffdf8;padding:67px 0 76px}.market .section-head{margin-bottom:18px}.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:23px}.filter{border:1px solid var(--line);background:#fffdf8;border-radius:99px;padding:8px 14px;font-size:11px;color:#5a6b60;font-weight:700}.filter:hover,.filter.active{background:var(--forest);color:white;border-color:var(--forest)}.sort{margin-left:auto;border:1px solid var(--line);border-radius:99px;background:white;padding:8px 12px;font-size:11px;color:#59695f}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.product-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}.product-art:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid #ffffff80}.product-art:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid #ffffff70}.product-art .emoji{font-size:75px;z-index:1;filter:drop-shadow(0 10px 6px #263a2b30)}.art-miel{background:linear-gradient(145deg,#f8e8bd,#ebbc70)}.art-savon{background:linear-gradient(145deg,#e1eddb,#a8c49a)}.art-pagne{background:linear-gradient(145deg,#eec4a4,#cf7354)}.art-panier{background:linear-gradient(145deg,#e4dfc2,#a9a67b)}.art-gari{background:linear-gradient(145deg,#f2e4c4,#dfc287)}.art-piment{background:linear-gradient(145deg,#f3c6a2,#df7550)}.art-karite{background:linear-gradient(145deg,#e8dfc5,#c6b879)}.art-cafe{background:linear-gradient(145deg,#d5bea4,#896e52)}.badge{position:absolute;top:12px;left:12px;background:#fffdf1;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:800;color:var(--forest);z-index:2}.favorite{position:absolute;right:11px;top:10px;width:32px;height:32px;border:0;border-radius:50%;background:#fffdf1;color:#47614d;font-size:16px;z-index:2}.favorite.on{color:#d75950}.product-info{padding:13px 14px 14px}.product-type{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:#9a9d7e;font-weight:800}.product-info h3{font:600 16px/1.25 var(--serif);margin:5px 0;color:var(--forest)}.seller{font-size:10px;color:var(--muted)}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:10px;border-top:1px solid #f0efe7}.price{font-size:14px;color:var(--forest);font-weight:850}.price small{font-size:9px;font-weight:600;color:var(--muted)}.add{width:31px;height:31px;border:0;border-radius:50%;background:var(--forest);color:white;font-size:18px;line-height:1}.empty{grid-column:1/-1;text-align:center;padding:44px 15px;color:var(--muted);font-size:13px}.demo-caption{margin:18px 0 0;padding:11px 14px;background:#f7f5ee;border:1px solid var(--line);border-radius:12px;color:#65736a;font-size:10px}
-    .seller-banner{padding:2px 0 74px}.seller-panel{position:relative;overflow:hidden;border-radius:22px;padding:35px 40px;background:#e8edda;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px}.seller-panel:after{content:"✦";position:absolute;right:25%;top:-55px;color:#d3dfb5;font-size:230px;line-height:1}.seller-panel>*{position:relative;z-index:1}.seller-panel h2{font:500 33px/1.1 var(--serif);color:var(--forest);margin:0 0 10px}.seller-panel p{max-width:560px;color:#596b5e;font-size:12px;margin:0}.seller-panel .btn{min-width:180px}.steps{padding:0 0 78px}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{padding:20px;border:1px solid var(--line);background:#fffdf8;border-radius:16px}.step-num{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#e6ecd7;color:var(--forest);font-size:12px;font-weight:850;margin-bottom:13px}.step h3{font:600 17px var(--serif);color:var(--forest);margin:0 0 5px}.step p{font-size:11px;color:var(--muted);margin:0}
-    .footer{background:var(--forest2);color:#f4f4e9;padding:43px 0 22px}.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:28px;border-bottom:1px solid #ffffff20}.footer-brand{font-size:23px;font-weight:850;letter-spacing:-1px}.footer p{font-size:11px;color:#c5d2c2;max-width:310px;margin:9px 0 0}.footer h4{font-size:11px;margin:5px 0 10px;color:#d9e6a4}.footer-links{display:grid;gap:7px}.footer-links a{font-size:11px;color:#d6e0d4}.footer-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;color:#acbcae;font-size:9px}.ewe-note{color:#d9e6a4}.overlay{position:fixed;inset:0;background:#0b211bc4;z-index:30;opacity:0;visibility:hidden;transition:.2s}.overlay.open{opacity:1;visibility:visible}.drawer{position:fixed;z-index:31;right:0;top:0;bottom:0;width:min(430px,100%);background:var(--paper);padding:23px;transform:translateX(102%);transition:transform .25s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h2{font:500 25px var(--serif);color:var(--forest);margin:0}.close{border:1px solid var(--line);background:transparent;border-radius:50%;width:34px;height:34px;font-size:18px;color:var(--forest)}.cart-lines{overflow:auto;flex:1;padding:14px 0}.cart-empty{padding:35px 8px;text-align:center;color:var(--muted);font-size:13px}.cart-line{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font-size:28px}.cart-line b{display:block;font:600 14px var(--serif);color:var(--forest)}.cart-line small{color:var(--muted);font-size:10px}.qty{display:flex;align-items:center;gap:8px;margin-top:5px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:22px;height:22px;color:var(--forest)}.line-price{font-size:11px;font-weight:800;color:var(--forest);white-space:nowrap}.cart-total{border-top:1px solid var(--line);padding-top:13px}.total-row{display:flex;justify-content:space-between;font-size:13px;font-weight:850;color:var(--forest);margin-bottom:12px}.cart-total .btn{width:100%}.cart-total small{display:block;text-align:center;font-size:9px;color:var(--muted);margin-top:9px}
-    dialog{width:min(520px,calc(100% - 28px));max-height:90vh;overflow:auto;border:0;border-radius:20px;padding:0;background:#fffdf8;color:var(--ink);box-shadow:0 30px 100px #0b201c55}dialog::backdrop{background:#0b211bc4}.modal-head{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modal-head h2{font:500 23px var(--serif);color:var(--forest);margin:0}.form{padding:20px 22px 23px;display:grid;gap:13px}.field label{display:block;font-size:10px;font-weight:800;color:#526359;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:var(--ink);font-size:12px}.field textarea{min-height:76px;resize:vertical}.form-note{font-size:10px;color:var(--muted);margin:0}.form .btn{width:100%;margin-top:3px}.success{padding:26px;text-align:center}.success .check{margin:0 auto 12px;width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:#e6efd5;color:var(--forest);font-size:24px}.success h3{font:500 24px var(--serif);color:var(--forest);margin:0 0 8px}.success p{font-size:12px;color:var(--muted)}.toast{position:fixed;z-index:60;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--forest2);color:white;padding:11px 17px;border-radius:99px;font-size:11px;box-shadow:var(--shadow);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:980px){.head-in{gap:18px}.nav{gap:15px}.search{width:185px}.hero-in{gap:20px}.hero-visual{transform:scale(.91)}.product-grid{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(5,1fr)}}
-    @media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.head-in{height:67px}.brand{min-width:auto;margin-right:auto}.nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--cream);padding:13px 20px 17px;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr}.nav.open{display:grid}.nav a{padding:7px}.search{width:42px}.search input{height:42px;padding:0;width:42px;transition:width .2s}.search.active{position:absolute;left:15px;right:104px;width:auto;z-index:2}.search.active input{width:100%;padding:0 39px 0 15px;box-shadow:0 8px 24px #12392b20}.search button{right:6px}.head-actions{gap:7px}.menu-toggle{display:grid;place-items:center}.head-actions .sell-short{display:none}.hero-in{min-height:auto;grid-template-columns:1fr;padding:48px 0 30px;gap:5px}.hero h1{font-size:clamp(42px,12vw,62px);max-width:550px}.hero p{font-size:13px;max-width:440px}.hero-visual{height:290px;transform:none;margin-top:0}.market-sun{width:245px;height:245px;right:17%;top:12px}.market-basket{width:202px;height:137px;right:22%;top:96px}.market-basket:before{left:27px;right:27px;top:-65px;height:76px;border-width:10px}.fruit{font-size:52px}.fruit.one{top:45px;right:30%}.fruit.two{top:60px;right:51%;font-size:47px}.fruit.three{top:30px;right:41%;font-size:44px}.float-card.top{left:0;top:5px}.float-card.bottom{right:0;bottom:0}.trust-in{grid-template-columns:1fr 1fr;gap:15px;padding:17px 0}.trust-item{padding-left:0;border:0}.section{padding:54px 0}.section-head{align-items:start}.section h2{font-size:34px}.categories{display:flex;overflow:auto;padding:2px 1px 10px;scroll-snap-type:x mandatory}.category{min-width:150px;scroll-snap-align:start}.market{padding:50px 0 58px}.product-grid{grid-template-columns:repeat(2,1fr);gap:11px}.product-art{height:150px}.product-art .emoji{font-size:62px}.product-info{padding:11px}.product-info h3{font-size:15px}.sort{width:100%;margin:3px 0 0}.seller-panel{grid-template-columns:1fr;padding:27px 22px}.seller-panel h2{font-size:29px}.seller-panel .btn{justify-self:start}.seller-panel:after{right:-5%;top:-80px}.steps-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr}.footer-top>div:first-child{grid-column:1/-1}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:5px}}
-    @media(max-width:420px){.announcement{font-size:9px}.brand-name b{font-size:21px}.brand svg{width:37px}.hero-actions .btn{flex:1}.product-grid{gap:8px}.product-art{height:128px}.product-art .emoji{font-size:54px}.product-info h3{font-size:14px}.seller{font-size:9px}.product-bottom{margin-top:10px}.price{font-size:12px}}
-    .product-art.photo{background:#f4eee1}.product-photo{position:absolute;width:400%;height:200%;max-width:none;object-fit:fill;z-index:0;display:block}.product-art.photo:before,.product-art.photo:after,.product-art.photo .emoji{display:none}
-  .product-art.photo{background:#f4eee1}.product-photo{position:absolute;width:400%;height:200%;max-width:none;object-fit:fill;z-index:0;display:block}.product-photo.uploaded-photo{inset:0;width:100%;height:100%;object-fit:cover}.product-art.photo:before,.product-art.photo:after,.product-art.photo .emoji{display:none}.product-info{padding-bottom:14px}.product-desc{min-height:34px;margin:8px 0;color:#617168;font-size:13px;line-height:1.4}.contact-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}.contact-actions .mini-action{font-size:11px;padding:8px 10px;text-decoration:none}.contact-pending{font-size:11px;color:#767f77}.report-link,.footer-button{border:0;background:transparent;color:#466650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:12px;padding:6px 0}.footer-button{color:#d6e0d4;text-align:left}.seller-banner .seller-panel p{max-width:670px}.prototype-note{background:#fff6d9;border-left:3px solid #d7a63b;padding:10px 13px;border-radius:4px;color:#5e4c28;font-size:13px}.modal-head{position:sticky;top:0;background:#fffdf8;z-index:2}.admin-content,.form{max-height:75vh;overflow:auto}.admin-content h3,.form h3{font:600 18px var(--serif);color:var(--forest);margin:22px 0 10px}.admin-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.admin-summary span{background:#eef1e4;border-radius:10px;padding:12px;font-size:12px}.admin-summary b{display:block;font-size:20px;color:var(--forest)}.admin-row,.seller-status,.order-contact{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:white}.admin-row small,.seller-status small,.order-contact small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.admin-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.mini-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cbd7c8;background:var(--forest);color:white;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}.mini-action.secondary{background:white;color:var(--forest)}.seller-status{background:#f0f3e9}.seller-status strong{color:var(--forest);font-size:13px}.admin-content .demo-warning{margin-top:18px}.order-contact{align-items:flex-start;flex-wrap:wrap}.order-contact b{min-width:130px;color:var(--forest)}#sellerWorkspaceDialog,#productDialog,#reportDialog,#adminDialog{width:min(680px,calc(100% - 28px));max-height:90vh;border:0;border-radius:18px;padding:22px;background:#fffdf8;color:#24372d;box-shadow:0 20px 80px #132c2255}#sellerWorkspaceDialog::backdrop,#productDialog::backdrop,#reportDialog::backdrop,#adminDialog::backdrop{background:#0b211bc4}#sellerWorkspaceDialog .form,#productDialog .form,#reportDialog .form{padding:2px}#productForm input[type=file]{font-size:13px}.form-note{font-size:13px;line-height:1.5}.empty{font-size:15px}@media(max-width:700px){.admin-summary{grid-template-columns:1fr}.admin-row,.seller-status{align-items:flex-start;flex-direction:column}.admin-actions{justify-content:flex-start}.contact-actions .mini-action{flex:1}}    .hero:before,.hero:after{display:none}.hero-in{min-height:510px}.hero-visual{height:410px;border-radius:26px;overflow:hidden;box-shadow:0 28px 70px #051d1555;background:#344e37}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;display:block}.hero-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#102d20a8,transparent);pointer-events:none}.hero-visual .float-card{z-index:2;backdrop-filter:blur(8px);background:#fffdf2ed}.category{overflow:hidden}.category-illustration{position:relative;overflow:hidden;background:#e8ecd9!important}.category-photo{position:absolute;width:400%;height:200%;max-width:none;object-fit:fill;display:block;transition:transform .35s ease}.category:hover .category-photo{transform:scale(1.04)}.category:focus-visible{outline:3px solid #e3ad52;outline-offset:3px}.badge{box-shadow:0 4px 14px #183a2c26}.product-art .product-photo{transition:transform .45s ease}.product-card:hover .product-photo{transform:scale(1.035)}@media(prefers-reduced-motion:no-preference){.hero-photo{animation:heroIn .7s ease-out both}.category,.product-card{animation:cardIn .45s ease-out both}.category:nth-child(2),.product-card:nth-child(2){animation-delay:.05s}.category:nth-child(3),.product-card:nth-child(3){animation-delay:.1s}.category:nth-child(4),.product-card:nth-child(4){animation-delay:.15s}.category:nth-child(5){animation-delay:.2s}@keyframes heroIn{from{opacity:.65;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}@keyframes cardIn{from{opacity:.6;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}@media(max-width:900px){.hero-visual{height:360px}}@media(max-width:700px){.hero-in{min-height:auto}.hero-visual{height:300px;border-radius:20px}.hero-photo{object-position:66% center}.float-card.top{left:10px;top:12px}.float-card.bottom{right:10px;bottom:10px}}.demo-notice{background:#fff2d8;color:#70420b;text-align:center;padding:8px 16px;font-size:12px;line-height:1.4;border-bottom:1px solid #ead39a}.demo-notice strong{font-weight:800}@media(max-width:520px){.demo-notice{font-size:11px;padding:7px 12px}}
-</style>
-  <style>
-    /* Signature Maplenou — polish pass */
-    :root{--forest:#123d2e;--forest2:#0b2e23;--leaf:#88a85e;--lime:#dfe9ad;--cream:#f4f2e8;--paper:#fffefa;--ink:#1b2f25;--muted:#65766c;--line:#e4e6dc;--shadow:0 22px 60px rgba(18,61,46,.12);--shadow-soft:0 10px 32px rgba(18,61,46,.08)}
-    body{background:linear-gradient(180deg,#f8f7f1 0,#f3f2e9 100%);letter-spacing:-.01em}
-    .announcement{background:linear-gradient(90deg,#0b2e23,#174b38,#0b2e23);font-size:11px;letter-spacing:.07em;padding:8px 16px}
-    .header{background:rgba(255,254,250,.92);box-shadow:0 5px 24px rgba(24,52,38,.055);border-bottom:1px solid rgba(218,224,210,.85)}
-    .head-in{height:82px;gap:30px}.brand{min-width:190px}.brand svg{filter:drop-shadow(0 4px 8px #164b3820)}
-    .nav{gap:7px}.nav a{padding:9px 13px;border-radius:999px;color:#52655a;font-size:13px;font-weight:650;transition:background .2s,color .2s}.nav a:hover{background:#eef2e7;color:var(--forest)}
-    .search{border-radius:999px;background:#fff;border-color:#e3e6dd;box-shadow:0 5px 16px #1834260a}.search:focus-within{border-color:#9bb47a;box-shadow:0 0 0 4px #9bb47a24}.search input{font-size:13px}
-    .btn{border-radius:999px;font-weight:750;letter-spacing:.005em;transition:transform .22s,box-shadow .22s,background .22s}.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #123d2e24}
-    .icon-btn{border-radius:50%;transition:background .2s,transform .2s}.icon-btn:hover{background:#eaf0e1;transform:translateY(-2px)}
-    .hero{background:radial-gradient(ellipse at 78% 15%,#386b49 0,transparent 38%),linear-gradient(125deg,#0c382a 0%,#174b38 52%,#1b563e 100%)}
-    .hero:before{opacity:.62;filter:blur(1px)}.hero-in{min-height:570px;padding:66px 0 72px;gap:54px}
-    .hero h1{font-size:clamp(48px,5.5vw,76px);line-height:1.01;letter-spacing:-3px}.hero p{font-size:16px;line-height:1.75;color:#e1e9dc;max-width:490px}
-    .hero-actions{gap:13px}.hero .btn{min-height:52px;padding:0 25px}.hero .btn:not(.light){background:#e7c56e;color:#193527;box-shadow:0 9px 25px #081b1428}.hero .btn.light{background:#ffffff10;border-color:#ffffff65;backdrop-filter:blur(8px)}
-    .hero-note{display:flex;align-items:center;gap:10px;margin-top:28px;color:#dce6d8;font-size:12px}.hero-note span:first-child{font-size:15px;font-weight:850;color:#e4d081}
-    .hero-visual{height:390px;border-radius:32px;border:1px solid #ffffff55;box-shadow:0 30px 70px #061e173f;overflow:hidden;isolation:isolate;transform:rotate(1deg);transition:transform .4s}.hero-visual:hover{transform:rotate(0) translateY(-3px)}.hero-photo{width:100%;height:100%;object-fit:cover;display:block}.hero-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#09271c88);pointer-events:none}
-    .float-card{z-index:2;border:1px solid #ffffff80;border-radius:17px;box-shadow:0 14px 32px #102f2030;padding:15px 18px;background:#fffdf3f2;backdrop-filter:blur(12px)}.float-card.top{top:24px;left:22px}.float-card.bottom{right:18px;bottom:18px}.float-card b{font-size:13px}.float-card small{font-size:11px}
-    .trust{background:#fffefa;border-bottom-color:#e3e7dc}.trust-in{padding:24px 0}.trust-item{padding-left:22px}.trust-icon{width:43px;height:43px;border-radius:15px;box-shadow:inset 0 0 0 1px #1d50310c}
-    .section{padding:84px 0}.section-head{margin-bottom:30px}.section-kicker{font-size:11px;color:#778f50}.section h2{font-size:clamp(34px,4vw,48px);letter-spacing:-1.5px}.section-desc{font-size:14px;line-height:1.65}.text-link{font-size:13px}
-    .categories{gap:16px}.category{position:relative;border:1px solid #e4e7dc;border-radius:22px;background:linear-gradient(150deg,#fffefa,#f8f7f0);padding:14px;min-height:184px;box-shadow:0 5px 18px #173d2a08;transition:transform .25s,box-shadow .25s,border-color .25s}.category:hover,.category.active{transform:translateY(-6px);box-shadow:0 18px 38px #173d2a16;border-color:#b8c999}.category-illustration{height:98px;border-radius:16px;overflow:hidden}.category-photo{transition:transform .45s}.category:hover .category-photo{transform:scale(1.06)}.category b{font-size:14px}.category small{font-size:11px;color:#738176}
-    .market{position:relative;background:linear-gradient(180deg,#f5f5ed,#fffefa 24%);padding:82px 0 90px;border-top:1px solid #e7e8de}.market .section-head{margin-bottom:24px}.filters{gap:10px;margin-bottom:28px}.filter,.sort{padding:10px 16px;font-size:12px;border-color:#e0e5d9;box-shadow:0 3px 12px #173d2a07}.filter:hover,.filter.active{box-shadow:0 7px 18px #174b3824}.product-grid{gap:20px}.product-card{border-radius:22px;border-color:#e6e8df;box-shadow:0 7px 22px #153d280b;transition:transform .26s,box-shadow .26s,border-color .26s}.product-card:hover{transform:translateY(-7px);box-shadow:0 20px 42px #153d2819;border-color:#c4d3b2}.product-art{height:208px;background:#f0eee3}.product-info{padding:17px 17px 16px}.product-info h3{font-size:17px;letter-spacing:-.025em;line-height:1.25}.product-desc{font-size:13px;line-height:1.55}.seller{font-size:11px;color:#65766c}.price{font-size:15px;color:#174b38;font-weight:850}.product-bottom{padding-top:12px;border-top:1px solid #edf0e9}.contact-actions .mini-action{border-radius:999px}
-    .seller-banner{padding:10px 0 90px}.seller-panel{border-radius:28px;padding:42px 46px;background:radial-gradient(circle at 85% 10%,#e3edc4 0,transparent 34%),linear-gradient(120deg,#e9efdd,#f5f2e6);box-shadow:0 18px 48px #183e290d;border:1px solid #e1e8d5}.seller-panel:after{right:20%;top:-77px;color:#d8e5c1;font-size:250px}.seller-panel h2{font-size:clamp(32px,4vw,44px);letter-spacing:-1.3px}.seller-panel p{font-size:14px;line-height:1.7}.seller-panel .btn{min-height:52px}
-    .steps{padding-bottom:92px}.steps-grid{gap:18px}.step{position:relative;padding:24px;border-radius:22px;background:linear-gradient(145deg,#fffefa,#f8f7f1);border-color:#e4e7dc;box-shadow:0 6px 22px #173d2a08;transition:transform .22s,box-shadow .22s}.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft)}.step-num{width:40px;height:40px;font-size:13px;background:linear-gradient(135deg,#e8eed9,#dbe7c4)}.step h3{font-size:20px}.step p{font-size:13px;line-height:1.65}
-    .footer{background:radial-gradient(ellipse at 12% 0,#1b563e 0,transparent 38%),linear-gradient(135deg,#0b2e23,#123d2e);padding-top:54px}.footer-brand{font-size:27px}.footer p,.footer-links a{font-size:13px;line-height:1.6}.footer h4{font-size:13px}.footer-bottom{font-size:11px;border-top-color:#ffffff18}
-    dialog{border-radius:26px;box-shadow:0 34px 100px #071b1470}dialog::backdrop{backdrop-filter:blur(4px)}.modal-head{padding:22px 24px}.modal-head h2{font-size:27px}.form{padding:23px 24px 26px;gap:16px}.field label{font-size:12px}.field input,.field select,.field textarea{border-radius:13px;padding:12px 14px;font-size:14px}.form-note{font-size:12px;line-height:1.55}
-    .seller-login-quick.is-seller-connected{border-radius:999px;box-shadow:0 5px 16px #174b3810}
-    @keyframes maplenou-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.hero-in>div:first-child{animation:maplenou-rise .7s ease both}.hero-visual{animation:maplenou-rise .8s .1s ease both}
-    @media(max-width:980px){.hero-in{gap:30px}.hero-visual{height:330px}.categories{grid-template-columns:repeat(3,1fr)}.product-grid{gap:14px}}
-    @media(max-width:760px){.head-in{height:70px}.hero-in{padding:48px 0 38px;gap:20px}.hero h1{font-size:clamp(43px,11vw,62px);letter-spacing:-1.8px}.hero p{font-size:14px}.hero-visual{height:300px;border-radius:25px}.section{padding:62px 0}.categories{grid-template-columns:repeat(2,1fr);gap:12px}.category{min-height:165px;border-radius:19px}.category-illustration{height:82px}.market{padding:64px 0}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{height:160px}.product-info{padding:13px}.product-info h3{font-size:15px}.seller-panel{padding:28px 24px;border-radius:23px}.steps{padding-bottom:62px}.steps-grid{grid-template-columns:1fr;gap:12px}.step{padding:20px}.footer-top{grid-template-columns:1fr 1fr}.footer-top>div:first-child{grid-column:1/-1}}
-    @media(max-width:420px){.wrap{width:calc(100% - 28px)}.hero-visual{height:250px}.float-card{padding:11px 13px}.float-card.top{top:12px;left:12px}.float-card.bottom{right:10px;bottom:10px}.trust-in{grid-template-columns:1fr 1fr;gap:14px}.trust-item{padding-left:0;border-left:0}.section-head{align-items:flex-start;flex-direction:column}.categories{gap:9px}.category{padding:10px;min-height:150px}.category-illustration{height:72px}.product-grid{gap:9px}.product-art{height:130px}.product-info{padding:11px}.seller-panel{grid-template-columns:1fr;padding:24px 19px}.seller-panel .btn{width:100%}.footer-top{grid-template-columns:1fr}.footer-top>div:first-child{grid-column:auto}.footer-bottom{flex-direction:column}}
-    @media(max-width:1280px) and (min-width:761px){.head-in{gap:16px}.brand{min-width:155px}.nav{flex:1;gap:0;white-space:nowrap}.nav a{padding:8px 9px;font-size:12px;white-space:nowrap}.search{width:175px}.sell-short{display:none}.head-actions{gap:10px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-    .brand svg{width:48px;height:48px;filter:drop-shadow(0 4px 8px rgba(0,106,78,.18))}.nav a{white-space:nowrap}.cart-icon{width:22px;height:22px;display:block}.icon-btn{position:relative;display:grid;place-items:center}@media(max-width:1600px) and (min-width:1281px){.head-in{gap:14px}.brand{min-width:150px}.nav{flex:1;gap:0;white-space:nowrap}.nav a{padding:8px 6px;font-size:11px;white-space:nowrap}.search{width:170px}.head-actions{gap:7px}.sell-short{display:none}}\n  </style>
-  <link rel="stylesheet" href="market-flows.css?v=1">
-</head>
-<body>
-  <div class="announcement"><strong>Le marché du local</strong> — découvrez, soutenez, partagez les savoir-faire d’ici</div>
-  <div class="demo-notice" role="note"><strong>Maquette universitaire</strong> — paiements simulés, commandes préparées pour contacter les vendeurs et données conservées sur cet appareil.</div>
-  <header class="header">
-    <div class="wrap head-in">
-      <a class="brand" href="#accueil" aria-label="Maplenou, accueil">
-        <svg viewBox="0 0 64 64" role="img" aria-label="Logo Maplenou inspiré du drapeau togolais"><defs><clipPath id="maplenouFlagClip"><circle cx="32" cy="32" r="29"/></clipPath></defs><g clip-path="url(#maplenouFlagClip)"><rect width="64" height="64" fill="#006A4E"/><path d="M3 15h58v8H3zM3 31h58v8H3zM3 47h58v8H3z" fill="#FFCE00"/><path d="M3 3h27v27H3z" fill="#D21034"/><path d="m16.5 7.5 1.8 5.5h5.8l-4.7 3.4 1.8 5.5-4.7-3.4-4.7 3.4 1.8-5.5-4.7-3.4h5.8z" fill="#fff"/></g><path d="M13 28h4l3 20h25l4-16H19" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 35h21M23 41h18" stroke="#FFCE00" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="53" r="2.8" fill="#fff"/><circle cx="42" cy="53" r="2.8" fill="#fff"/></svg>
-        <span class="brand-name"><b>Maplenou</b><small>Acheter local, simplement</small></span>
-      </a>
-      <nav class="nav" id="mainNav" aria-label="Navigation principale"><a href="#marche">Le marché</a><a href="#categories">Catégories</a><a href="#vendeurs">Vendre sur Maplenou</a><a href="#comment">Comment ça marche</a></nav>
-      <div class="head-actions">
-        <form class="search" id="searchForm" role="search"><label class="sr-only" for="searchInput">Rechercher un produit</label><input id="searchInput" type="search" placeholder="Un produit, un artisan…"><button type="submit" aria-label="Rechercher">⌕</button></form>
-        <button class="icon-btn" id="cartOpen" aria-label="Ouvrir le panier"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-count" id="cartCount">0</span></button>
-        <a class="btn sell-short" href="#vendeurs">Devenir vendeur <span>↗</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-      </div>
-    </div>
-  </header>
-  <main>
-    <section class="hero" id="accueil">
-      <div class="wrap hero-in">
-        <div>
-          <span class="eyebrow">Le meilleur de nos régions</span>
-          <h1>Le goût d’ici.<br>La fierté de <em>chez nous.</em></h1>
-          <p>Des produits choisis auprès de producteurs et d’artisans locaux. Explorez leurs histoires, trouvez vos coups de cœur et commandez en quelques gestes.</p>
-          <div class="hero-actions"><a class="btn" href="#marche">Explorer le marché <span>→</span></a><a class="btn light" href="#vendeurs">Je suis vendeur</a></div>
-          <div class="hero-note"><span>ƒle nú</span><span>Une expression éwé pour « acheter quelque chose ».</span></div>
-        </div>
-        <div class="hero-visual" aria-label="Productrice et marché local au Togo">
-          <img class="hero-photo" src="hero-maplenou.jpg" alt="Une productrice présente ses produits au marché local">
-          <div class="float-card top"><span class="float-dot">✦</span><b>Du producteur à vous</b><small>Des rencontres qui ont du goût</small></div>
-          <div class="float-card bottom"><b>Nos savoir-faire, à portée de main</b><small>Aliments · Artisanat · Créations</small></div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174b38">
+    <meta name="description" content="Maplenou, le marché en ligne qui rapproche producteurs, artisans et acheteurs autour des produits locaux.">
+    <meta property="og:title" content="Maplenou — Acheter local, simplement">
+    <meta property="og:description" content="Découvrez les produits de nos producteurs et artisans locaux.">
+    <link rel="canonical" href="https://pascalchirac.github.io/MAPLENOU/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pascalchirac.github.io/MAPLENOU/">
+    <meta property="og:image" content="https://pascalchirac.github.io/MAPLENOU/hero-maplenou.jpg">
+    <meta property="og:image:alt" content="Marché local Maplenou au Togo">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Maplenou — Acheter local, simplement</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="./maplenou.css">
+    <link rel="stylesheet" href="./responsive.css">
+  </head>
+  <body>
+    <div class="announcement">
+      <strong>Le marché du local</strong> — découvrez, soutenez, partagez les savoir-faire d’ici</div>
+    <div class="demo-notice" role="note">
+      <strong>Maquette universitaire</strong> — données conservées dans ce navigateur, non partagées entre visiteurs. Les commandes et les paiements sont simulés. Aucun débit réel.</div>
+    <header class="header">
+      <div class="wrap head-in">
+        <a class="brand" href="#accueil" aria-label="Maplenou, accueil">
+          <svg viewbox="0 0 64 64" role="img" aria-label="Logo Maplenou inspiré du drapeau togolais">
+            <defs>
+              <clippath id="maplenouFlagClip">
+                <circle cx="32" cy="32" r="29"></circle>
+              </clippath>
+            </defs>
+            <g clip-path="url(#maplenouFlagClip)">
+              <rect width="64" height="64" fill="#006A4E"></rect>
+              <path d="M3 15h58v8H3zM3 31h58v8H3zM3 47h58v8H3z" fill="#FFCE00"></path>
+              <path d="M3 3h27v27H3z" fill="#D21034"></path>
+              <path d="m16.5 7.5 1.8 5.5h5.8l-4.7 3.4 1.8 5.5-4.7-3.4-4.7 3.4 1.8-5.5-4.7-3.4h5.8z" fill="#fff"></path>
+            </g>
+            <path d="M13 28h4l3 20h25l4-16H19" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M22 35h21M23 41h18" stroke="#FFCE00" stroke-width="2.4" stroke-linecap="round"></path>
+            <circle cx="23" cy="53" r="2.8" fill="#fff"></circle>
+            <circle cx="42" cy="53" r="2.8" fill="#fff"></circle>
+          </svg>
+          <span class="brand-name">
+            <b>Maplenou</b>
+            <small>Acheter local, simplement</small>
+          </span>
+        </a>
+        <nav class="nav" id="mainNav" aria-label="Navigation principale">
+          <a href="#marche">Le marché</a>
+          <a href="#categories">Catégories</a>
+          <a href="#vendeurs">Vendre sur Maplenou</a>
+          <a href="#comment">Comment ça marche</a>
+        </nav>
+        <div class="head-actions">
+          <button type="button" id="customerAccountOpen" class="mini-action secondary customer-account-button" aria-label="Ouvrir Mon compte Maplenou">Mon compte</button>
+          <button class="session-logout" id="headerLogout" type="button" hidden="">Se déconnecter</button>
+          <form class="search" id="searchForm" role="search">
+            <label class="sr-only" for="searchInput">Rechercher un produit</label>
+            <input id="searchInput" type="search" placeholder="Un produit, un artisan…">
+            <button type="submit" aria-label="Rechercher">⌕</button>
+          </form>
+          <button class="icon-btn" id="cartOpen" aria-label="Ouvrir le panier" type="button">
+            <svg class="cart-icon" viewbox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 6H6"></path>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <a class="btn sell-short" href="#vendeurs">Devenir vendeur <span>↗</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" type="button">☰</button>
         </div>
       </div>
-    </section>
-    <section class="trust" aria-label="Les engagements de Maplenou">
-      <div class="wrap trust-in">
-        <div class="trust-item"><span class="trust-icon">⌂</span><div><b>Des vendeurs d’ici</b><small>Producteurs & artisans locaux</small></div></div>
-        <div class="trust-item"><span class="trust-icon">♡</span><div><b>Des achats qui soutiennent</b><small>La créativité et l’économie locale</small></div></div>
-        <div class="trust-item"><span class="trust-icon">✦</span><div><b>Des produits avec une histoire</b><small>Chaque boutique a son savoir-faire</small></div></div>
-        <div class="trust-item"><span class="trust-icon">↗</span><div><b>Un parcours tout simple</b><small>Du catalogue à la commande</small></div></div>
-      </div>
-    </section>
-    <section class="section" id="categories">
+    </header>
+    <main>
+      <section class="hero" id="accueil">
+        <div class="wrap hero-in">
+          <div>
+            <span class="eyebrow">Le meilleur de nos régions</span>
+            <h1>Le goût d’ici.<br>La fierté de <em>chez nous.</em>
+            </h1>
+            <p>Des produits choisis auprès de producteurs et d’artisans locaux. Explorez leurs histoires, trouvez vos coups de cœur et commandez en quelques gestes.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#marche">Explorer le marché <span>→</span>
+              </a>
+              <a class="btn light" href="#vendeurs">Je suis vendeur</a>
+            </div>
+            <div class="hero-note">
+              <span>ƒle nú</span>
+              <span>Une expression éwé pour « acheter quelque chose ».</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Productrice et marché local au Togo">
+            <img class="hero-photo" src="hero-maplenou.jpg" alt="Une productrice présente ses produits au marché local">
+            <div class="float-card top">
+              <span class="float-dot">✦</span>
+              <b>Du producteur à vous</b>
+              <small>Des rencontres qui ont du goût</small>
+            </div>
+            <div class="float-card bottom">
+              <b>Nos savoir-faire, à portée de main</b>
+              <small>Aliments · Artisanat · Créations</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="trust" aria-label="Les engagements de Maplenou">
+        <div class="wrap trust-in">
+          <div class="trust-item">
+            <span class="trust-icon">⌂</span>
+            <div>
+              <b>Des vendeurs d’ici</b>
+              <small>Producteurs &amp; artisans locaux</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">♡</span>
+            <div>
+              <b>Des achats qui soutiennent</b>
+              <small>La créativité et l’économie locale</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">✦</span>
+            <div>
+              <b>Des produits avec une histoire</b>
+              <small>Chaque boutique a son savoir-faire</small>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">↗</span>
+            <div>
+              <b>Un parcours tout simple</b>
+              <small>Du catalogue à la commande</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="territory-band" aria-label="Régions du Togo proposées dans les filtres du marché">
+        <div class="wrap territory-in">
+          <span class="territory-title">Un marché à l’image des territoires</span>
+          <div class="territory-list">
+            <span>Maritime</span>
+            <span>Plateaux</span>
+            <span>Centrale</span>
+            <span>Kara</span>
+            <span>Savanes</span>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="categories">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">À chacun ses envies</div>
+              <h2>Explorer par univers</h2>
+              <p class="section-desc">Des trouvailles gourmandes et des pièces façonnées avec soin.</p>
+            </div>
+            <a href="#marche" class="text-link">Voir tout le marché →</a>
+          </div>
+          <div class="categories" id="categoryTiles">
+            <button class="category" data-category="Alimentation" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Produits d’épicerie locale et spécialités togolaises" style="left:-0%;top:-0%">
+              </span>
+              <span>
+                <b>Épicerie locale</b>
+                <small>Les goûts de chez nous</small>
+              </span>
+            </button>
+            <button class="category" data-category="Beauté &amp; soin" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Produits locaux de beauté et de soin fabriqués au Togo" style="left:-100%;top:-0%">
+              </span>
+              <span>
+                <b>Beauté &amp; soin</b>
+                <small>Naturellement bien</small>
+              </span>
+            </button>
+            <button class="category" data-category="Mode &amp; textile" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Tissus, vêtements et créations textiles de producteurs togolais" style="left:-200%;top:-0%">
+              </span>
+              <span>
+                <b>Mode &amp; textile</b>
+                <small>Des étoffes vivantes</small>
+              </span>
+            </button>
+            <button class="category" data-category="Maison &amp; artisanat" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Objets artisanaux et créations pour la maison fabriqués localement" style="left:-300%;top:-0%">
+              </span>
+              <span>
+                <b>Maison &amp; artisanat</b>
+                <small>Fait main, fait avec cœur</small>
+              </span>
+            </button>
+            <button class="category" data-category="Boissons" type="button">
+              <span class="category-illustration">
+                <img class="category-photo" src="maplenou-products.jpg" alt="Boissons et produits locaux du terroir togolais" style="left:-300%;top:-100%">
+              </span>
+              <span>
+                <b>Boissons &amp; saveurs</b>
+                <small>À savourer doucement</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="market" id="marche">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">LE MARCHÉ LOCAL</div>
+              <h2>Les coups de cœur du marché</h2>
+              <p class="section-desc">Des produits du terroir et des créations façonnées au Togo.</p>
+            </div>
+            <a href="#vendeurs" class="text-link">Présenter mes produits →</a>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="Tous" type="button">Tout découvrir</button>
+            <button class="filter" data-filter="Alimentation" type="button">Épicerie</button>
+            <button class="filter" data-filter="Beauté &amp; soin" type="button">Soin</button>
+            <button class="filter" data-filter="Mode &amp; textile" type="button">Textile</button>
+            <button class="filter" data-filter="Maison &amp; artisanat" type="button">Artisanat</button>
+            <button class="filter" data-filter="Boissons" type="button">Boissons</button>
+            <div class="geo-filters">
+              <select class="sort" id="regionFilter" aria-label="Filtrer par région" title="Région">
+                <option value="">Toutes les régions</option>
+                <option>Maritime</option>
+                <option>Plateaux</option>
+                <option>Centrale</option>
+                <option>Kara</option>
+                <option>Savanes</option>
+              </select>
+              <select class="sort" id="cityFilter" aria-label="Filtrer par localité du vendeur" title="Ville ou localité">
+                <option value="">Toutes les localités</option>
+                <option>Lomé</option>
+                <option>Kpalimé</option>
+                <option>Atakpamé</option>
+                <option>Sokodé</option>
+                <option>Kara</option>
+                <option>Dapaong</option>
+                <option>Kovié</option>
+                <option>Tsévié</option>
+                <option>Agou</option>
+              </select>
+            </div>
+            <select class="sort" id="sortSelect" aria-label="Trier les produits">
+              <option value="featured">Trier : sélection Maplenou</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="newest">Derniers ajouts</option>
+              <option value="trending">Tendances</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+          <p class="demo-caption">Catalogue de démonstration : produits, prix et stocks fictifs. Les coordonnées de test des boutiques sont accessibles dans le ticket.</p>
+        </div>
+      </section>
+      <section class="seller-banner" id="vendeurs">
+        <div class="wrap">
+          <div class="seller-panel">
+            <div>
+              <div class="section-kicker">Vous créez, cultivez ou transformez ?</div>
+              <h2>Votre talent mérite<br>d’être découvert.</h2>
+              <p>Inscrivez votre activité, ajoutez vos produits et gérez vos annonces. 3 soumissions gratuites par jour ; après certification et abonnement confirmé, vos limites sont levées et vos produits peuvent être mis en avant.</p>
+            </div>
+            <div class="seller-actions">
+              <button class="btn" id="sellerOpen" type="button">Présenter ma boutique <span>→</span>
+              </button>
+              <button type="button" id="sellerPanelLogin" class="btn light">Déjà vendeur ? Se connecter</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="steps" id="comment">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Simple pour tout le monde</div>
+              <h2>Le local, en trois étapes</h2>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <article class="step">
+              <span class="step-num">01</span>
+              <h3>Découvrez</h3>
+              <p>Parcourez les produits et apprenez qui les fabrique, les cultive ou les transforme.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <h3>Choisissez</h3>
+              <p>Sélectionnez les produits d’une boutique et échangez avec le vendeur dans le chat, même sans compte.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <h3>Échangez</h3>
+              <p>Validez votre ticket simulé. Si nécessaire, contactez ensuite la boutique par téléphone ou WhatsApp.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
       <div class="wrap">
-        <div class="section-head"><div><div class="section-kicker">À chacun ses envies</div><h2>Explorer par univers</h2><p class="section-desc">Des trouvailles gourmandes et des pièces façonnées avec soin.</p></div><a href="#marche" class="text-link">Voir tout le marché →</a></div>
-        <div class="categories" id="categoryTiles">
- <button class="category" data-category="Alimentation"><span class="category-illustration"><img class="category-photo" src="maplenou-products.jpg" alt="Produits d’épicerie locale et spécialités togolaises" style="left:-0%;top:-0%"></span><span><b>Épicerie locale</b><small>Les goûts de chez nous</small></span></button>
- <button class="category" data-category="Beauté & soin"><span class="category-illustration"><img class="category-photo" src="maplenou-products.jpg" alt="Produits locaux de beauté et de soin fabriqués au Togo" style="left:-100%;top:-0%"></span><span><b>Beauté & soin</b><small>Naturellement bien</small></span></button>
- <button class="category" data-category="Mode & textile"><span class="category-illustration"><img class="category-photo" src="maplenou-products.jpg" alt="Tissus, vêtements et créations textiles de producteurs togolais" style="left:-200%;top:-0%"></span><span><b>Mode & textile</b><small>Des étoffes vivantes</small></span></button>
- <button class="category" data-category="Maison & artisanat"><span class="category-illustration"><img class="category-photo" src="maplenou-products.jpg" alt="Objets artisanaux et créations pour la maison fabriqués localement" style="left:-300%;top:-0%"></span><span><b>Maison & artisanat</b><small>Fait main, fait avec cœur</small></span></button>
- <button class="category" data-category="Boissons"><span class="category-illustration"><img class="category-photo" src="maplenou-products.jpg" alt="Boissons et produits locaux du terroir togolais" style="left:-300%;top:-100%"></span><span><b>Boissons & saveurs</b><small>À savourer doucement</small></span></button>
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">Maplenou</div>
+            <p>Le marché en ligne qui rapproche les produits locaux, celles et ceux qui les créent et celles et ceux qui les aiment.</p>
+          </div>
+          <div>
+            <h4>Découvrir</h4>
+            <div class="footer-links">
+              <a href="#marche">Le marché</a>
+              <a href="#categories">Nos univers</a>
+              <a href="#comment">Comment ça marche</a>
+              <button class="footer-button" id="accountHubFooter" type="button">Mon compte / espace vendeur</button>
+              <button class="footer-button" id="adminOpen" type="button">Administration</button>
+              <button class="footer-button" type="button" id="maplenouReset">Mode démonstration · Réinitialiser</button>
+              <button class="footer-button" type="button" data-legal-open="terms">CGU / CGV</button>
+              <button class="footer-button" type="button" data-legal-open="privacy">Protection des données personnelles</button>
+              <button class="footer-button" type="button" data-policy-open="notice">Mentions légales</button>
+              <button class="footer-button" type="button" data-policy-open="criteria">Critères de vérification des vendeurs</button>
+            </div>
+          </div>
+          <div>
+            <h4>Pour les vendeurs</h4>
+            <div class="footer-links">
+              <a href="#vendeurs">Présenter ma boutique</a>
+              <a href="mailto:contact@maplenou.tg">Contact : contact@maplenou.tg</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Maplenou — maquette de projet universitaire.</span>
+          <span class="ewe-note">ƒle nú · Acheter local, soutenir nos talents.</span>
         </div>
       </div>
-    </section>
-    <section class="market" id="marche">
-      <div class="wrap">
-        <div class="section-head"><div><div class="section-kicker">Sélection de démonstration</div><h2>Les coups de cœur du marché</h2><p class="section-desc">Une première sélection pour découvrir ce que Maplenou pourra mettre en valeur.</p></div><a href="#vendeurs" class="text-link">Présenter mes produits →</a></div>
-        <div class="filters" id="filters"><button class="filter active" data-filter="Tous">Tout découvrir</button><button class="filter" data-filter="Alimentation">Épicerie</button><button class="filter" data-filter="Beauté & soin">Soin</button><button class="filter" data-filter="Mode & textile">Textile</button><button class="filter" data-filter="Maison & artisanat">Artisanat</button><button class="filter" data-filter="Boissons">Boissons</button><select class="sort" id="sortSelect" aria-label="Trier les produits"><option value="featured">Trier : sélection Maplenou</option><option value="price-asc">Prix croissant</option><option value="price-desc">Prix décroissant</option></select></div>
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
-        <p class="demo-caption">Prototype de présentation : les produits, vendeurs, prix et notes affichés sont fictifs et servent à illustrer le parcours. À remplacer par les informations des vendeurs avant une mise en service.</p>
+    </footer>
+    <dialog class="drawer cart-dialog" id="cartDrawer" aria-label="Panier">
+      <div class="drawer-head">
+        <h2>Votre panier <span style="font:12px var(--sans);color:var(--muted)" id="cartSubCount">(0)</span>
+        </h2>
+        <button class="close" id="cartClose" aria-label="Fermer le panier" type="button">×</button>
       </div>
-    </section>
-    <section class="seller-banner" id="vendeurs">
-      <div class="wrap"><div class="seller-panel"><div><div class="section-kicker">Vous créez, cultivez ou transformez ?</div><h2>Votre talent mérite<br>d’être découvert.</h2><p>Présentez votre activité, racontez votre savoir-faire et faites connaître vos créations à de nouveaux clients. L’inscription vendeur est simulée dans cette maquette.</p></div><button class="btn" id="sellerOpen">Présenter ma boutique <span>→</span></button></div></div>
-    </section>
-    <section class="steps" id="comment">
-      <div class="wrap"><div class="section-head"><div><div class="section-kicker">Simple pour tout le monde</div><h2>Le local, en trois étapes</h2></div></div><div class="steps-grid"><article class="step"><span class="step-num">01</span><h3>Découvrez</h3><p>Parcourez les produits et apprenez qui les fabrique, les cultive ou les transforme.</p></article><article class="step"><span class="step-num">02</span><h3>Choisissez</h3><p>Ajoutez vos trouvailles au panier et indiquez vos coordonnées pour la commande de démonstration.</p></article><article class="step"><span class="step-num">03</span><h3>Échangez</h3><p>Le vendeur pourra confirmer la disponibilité et convenir avec vous du retrait ou de la livraison.</p></article></div></div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="wrap"><div class="footer-top"><div><div class="footer-brand">Maplenou</div><p>Le marché en ligne qui rapproche les produits locaux, celles et ceux qui les créent et celles et ceux qui les aiment.</p></div><div><h4>Découvrir</h4><div class="footer-links"><a href="#marche">Le marché</a><a href="#categories">Nos univers</a><a href="#comment">Comment ça marche</a></div></div><div><h4>Pour les vendeurs</h4><div class="footer-links"><a href="#vendeurs">Présenter ma boutique</a><a href="tel:+22891958980">Téléphone : +228 91 95 89 80</a><a href="https://wa.me/22891958980" target="_blank" rel="noopener">WhatsApp : +228 91 95 89 80</a><a href="mailto:contact@maplenou.tg">contact@maplenou.tg</a></div></div></div><div class="footer-bottom"><span>© 2026 Maplenou — maquette de projet universitaire.</span><span class="ewe-note">ƒle nú · Acheter local, soutenir nos talents.</span></div></div>
-  </footer>
-  <div class="overlay" id="overlay"></div>
-  <aside class="drawer" id="cartDrawer" aria-label="Panier" aria-hidden="true"><div class="drawer-head"><h2>Votre panier <span style="font:12px var(--sans);color:var(--muted)" id="cartSubCount">(0)</span></h2><button class="close" id="cartClose" aria-label="Fermer le panier">×</button></div><div class="cart-lines" id="cartLines"></div><div class="cart-total"><div class="total-row"><span>Total indicatif</span><span id="cartTotal">0 FCFA</span></div><div class="cart-extra"><button class="report-link" id="cartChat">Discuter avec la boutique</button><button class="report-link" id="cartHistory">Mes tickets et discussions</button></div><button class="btn" id="checkoutOpen">Continuer ma commande</button><small>Paiement non activé · Aucun prélèvement ne sera effectué.</small></div></aside>
-  <dialog id="checkoutDialog"><div class="modal-head"><h2>Finaliser la commande</h2><button class="close" data-close="checkoutDialog" aria-label="Fermer">×</button></div><form class="form" id="checkoutForm"><div class="field"><label for="buyerName">Votre nom</label><input id="buyerName" name="name" required autocomplete="name" placeholder="Ex. Akouvi Afi"></div><div class="field"><label for="buyerPhone">Téléphone</label><input id="buyerPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="Ex. 90 00 00 00"></div><div class="field"><label for="buyerArea">Ville / quartier</label><input id="buyerArea" name="area" required placeholder="Ex. Lomé, Agoè"></div><div class="field"><label for="receiveMode">Mode de réception souhaité</label><select id="receiveMode" name="mode"><option>À convenir avec le vendeur</option><option>Retrait</option><option>Livraison (à confirmer)</option></select></div><p class="form-note">Cette commande sera enregistrée uniquement dans cette démonstration. Aucun vendeur ne recevra vos informations.</p><button class="btn" type="submit">Créer ma commande de démonstration</button></form><div id="orderSuccess" class="success" hidden></div></dialog>
-  <dialog id="sellerDialog"><div class="modal-head"><h2>Présenter ma boutique</h2><button class="close" data-close="sellerDialog" aria-label="Fermer">×</button></div><form class="form" id="sellerForm"><div class="field"><label for="shopName">Nom de l’activité</label><input id="shopName" name="shop" required placeholder="Le nom de votre atelier ou exploitation"></div><div class="field"><label for="sellerName">Votre nom</label><input id="sellerName" name="name" required autocomplete="name"></div><div class="field"><label for="sellerPhone">Téléphone de contact</label><input id="sellerPhone" name="phone" inputmode="tel" autocomplete="tel"></div><div class="field"><label for="sellerEmail">Adresse e-mail</label><input id="sellerEmail" name="email" type="email" autocomplete="email"><small>Renseignez un e-mail ou un téléphone. Le téléphone active WhatsApp et les appels sur votre boutique.</small></div><div class="field"><label for="sellerCategory">Votre univers</label><select id="sellerCategory" name="category"><option>Alimentation</option><option>Beauté & soin</option><option>Mode & textile</option><option>Maison & artisanat</option><option>Boissons</option></select></div><div class="field"><label for="sellerStory">Parlez-nous de votre savoir-faire</label><textarea id="sellerStory" name="story" placeholder="Quelques lignes sur vos produits et votre activité"></textarea></div><p class="form-note">Formulaire de démonstration : aucune demande n’est envoyée à une équipe.</p><button class="btn" type="submit">Enregistrer ma demande de démonstration</button></form><div id="sellerSuccess" class="success" hidden></div></dialog>
-  <dialog class="market-modal" id="shopDialog" aria-labelledby="shopTitle"><div class="modal-head"><h2 id="shopTitle">Boutique</h2><button type="button" class="close" data-close="shopDialog" aria-label="Fermer">×</button></div><div class="modal-body" id="shopBody"></div></dialog>
-  <dialog class="market-modal" id="itemDialog" aria-labelledby="itemTitle"><div class="modal-head"><h2 id="itemTitle">Fiche produit</h2><button type="button" class="close" data-close="itemDialog" aria-label="Fermer">×</button></div><div class="modal-body" id="itemBody"></div></dialog>
-  <dialog class="market-modal" id="ticketDialog" aria-labelledby="ticketTitle"><div class="modal-head"><h2 id="ticketTitle">Ticket Maplenou</h2><button type="button" class="close" data-close="ticketDialog" aria-label="Fermer">×</button></div><div class="modal-body" id="ticketBody"></div></dialog>
-  <dialog class="market-modal" id="ticketsDialog" aria-labelledby="ticketsTitle"><div class="modal-head"><h2 id="ticketsTitle">Mes tickets et discussions</h2><button type="button" class="close" data-close="ticketsDialog" aria-label="Fermer">×</button></div><div class="modal-body" id="ticketsBody"></div></dialog>
-  <dialog class="market-modal" id="switchDialog" aria-labelledby="switchTitle"><div class="modal-head"><h2 id="switchTitle">Changer de boutique ?</h2><button type="button" class="close" data-close="switchDialog" aria-label="Fermer">×</button></div><div class="modal-body"><p id="switchText"></p><div id="switchChoices"></div><button type="button" class="mini-action secondary" data-close="switchDialog">Garder le panier actuel</button></div></dialog>
-  <dialog class="market-modal" id="chatDialog" aria-labelledby="chatTitle"><div class="modal-head"><h2 id="chatTitle">Discussion</h2><button type="button" class="close" data-close="chatDialog" aria-label="Fermer">×</button></div><div class="modal-body"><p class="form-note" id="chatContext"></p><div id="chatMessages" class="chat-log" role="log" aria-live="polite"></div><form id="chatForm" class="form"><label for="chatMessage">Votre message</label><textarea id="chatMessage" required maxlength="1000" rows="2"></textarea><button class="btn" type="submit">Envoyer dans la démo</button></form></div></dialog>
-  <dialog class="market-modal" id="demoAdminDialog" aria-labelledby="demoAdminTitle"><div class="modal-head"><h2 id="demoAdminTitle">Administration de démonstration</h2><button type="button" class="close" data-close="demoAdminDialog" aria-label="Fermer">×</button></div><div class="modal-body"><p>Simulation dans ce navigateur. En production, l’authentification et le contrôle des rôles doivent être assurés côté serveur.</p><form class="form" id="demoAdminForm"><p>Accès démo : <b>admin / admin</b></p><label class="field">Identifiant<input name="login" required autocomplete="off"></label><label class="field">Mot de passe<input name="password" type="password" required autocomplete="off"></label><p id="demoAdminError" role="status"></p><button class="btn">Ouvrir la modération locale</button></form></div></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const products=[
-      {id:1,name:'Miel doré des collines',category:'Alimentation',seller:'Ferme Démo Kovié',place:'Kovié',price:3500,emoji:'🍯',art:'art-miel',photo:'0% 0%',tag:'Récolte artisanale',desc:'Miel de démonstration'},
-      {id:2,name:'Savon doux au karité',category:'Beauté & soin',seller:'Atelier Démo Afi',place:'Lomé',price:1500,emoji:'🧼',art:'art-savon',photo:'33.333% 0%',tag:'Soin naturel',desc:'Savon de démonstration'},
-      {id:3,name:'Pagne tissé — Soleil',category:'Mode & textile',seller:'Tissage Démo Nunya',place:'Kpalimé',price:12000,emoji:'🧵',art:'art-pagne',photo:'66.667% 0%',tag:'Pièce artisanale',desc:'Textile de démonstration'},
-      {id:4,name:'Panier tressé à la main',category:'Maison & artisanat',seller:'Mains Démo d’Or',place:'Tsévié',price:6500,emoji:'🧺',art:'art-panier',photo:'100% 0%',tag:'Fait main',desc:'Panier de démonstration'},
-      {id:5,name:'Gari fin — sachet 1 kg',category:'Alimentation',seller:'Coopérative Démo Agou',place:'Agou',price:1800,emoji:'🌾',art:'art-gari',photo:'0% 100%',tag:'Produit du terroir',desc:'Gari de démonstration'},
-      {id:6,name:'Piment rouge séché',category:'Alimentation',seller:'Jardin Démo d’Akou',place:'Atakpamé',price:1200,emoji:'🌶️',art:'art-piment',photo:'33.333% 100%',tag:'Récolte locale',desc:'Piment de démonstration'},
-      {id:7,name:'Beurre de karité brut',category:'Beauté & soin',seller:'Atelier Démo Kékéli',place:'Sokodé',price:2800,emoji:'🫙',art:'art-karite',photo:'66.667% 100%',tag:'Ingrédient naturel',desc:'Karité de démonstration'},
-      {id:8,name:'Café torréfié — 250 g',category:'Boissons',seller:'Maison Démo des Monts',place:'Kpalimé',price:4200,emoji:'☕',art:'art-cafe',photo:'100% 100%',tag:'Petite production',desc:'Café de démonstration'},
-      {id:9,name:'Miel doré — petit pot',category:'Alimentation',seller:'Ferme Démo Kovié',place:'Kovié',price:1800,art:'art-miel',photo:'0% 0%',tag:'Format découverte',desc:'Petit pot de miel de la même exploitation de démonstration.'}
-    ];
-    const productGrid=document.getElementById('productGrid'), filterBox=document.getElementById('filters'), searchInput=document.getElementById('searchInput'), sortSelect=document.getElementById('sortSelect'), toast=document.getElementById('toast');
-    let currentFilter='Tous', query='', sort='featured', cart=readStore('maplenou-cart',{}), favorites=new Set(readStore('maplenou-favorites',[]));
-    function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
-    function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
-    function money(n){return new Intl.NumberFormat('fr-FR').format(n)+' FCFA'}
-    function productCard(){return '';} // Le catalogue est rendu par marketplace.js.
-    function render(){let list=products.filter(p=>(currentFilter==='Tous'||p.category===currentFilter)&&(`${p.name} ${p.category} ${p.seller} ${p.place}`).toLocaleLowerCase('fr').includes(query.toLocaleLowerCase('fr')));if(sort==='price-asc')list.sort((a,b)=>a.price-b.price);if(sort==='price-desc')list.sort((a,b)=>b.price-a.price);productGrid.innerHTML=list.length?list.map(productCard).join(''):'<div class="empty">Aucun produit ne correspond à cette recherche. Essayez un autre mot ou une autre catégorie.</div>';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===currentFilter));document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.category===currentFilter));}
-    function cartItems(){return Object.entries(cart||{}).map(([id,qty])=>({product:products.find(p=>String(p.id)===id),qty:Number(qty)})).filter(x=>x.product&&Number.isSafeInteger(x.qty)&&x.qty>0);}
-    function renderCart(){const items=cartItems(),count=items.reduce((a,x)=>a+x.qty,0),total=items.reduce((a,x)=>a+x.product.price*x.qty,0);document.getElementById('cartCount').textContent=count;document.getElementById('cartSubCount').textContent=`(${count})`;document.getElementById('cartTotal').textContent=money(total);document.getElementById('cartLines').innerHTML=items.length?items.map(({product:p,qty})=>`<div class="cart-line"><span class="cart-thumb ${esc(p.art)}">${esc(p.emoji||'🛍️')}</span><div><b>${esc(p.name)}</b><small>${money(p.price)} / unité</small><div class="qty"><button data-qty="${esc(p.id)}" data-step="-1" aria-label="Retirer une unité">−</button><span>${esc(qty)}</span><button data-qty="${esc(p.id)}" data-step="1" aria-label="Ajouter une unité">+</button></div></div><span class="line-price">${money(p.price*qty)}</span></div>`).join(''):'<div class="cart-empty"><div style="font-size:36px;margin-bottom:9px">🧺</div>Votre panier attend ses premières trouvailles.</div>';document.getElementById('cartChat').disabled=!items.length;document.getElementById('checkoutOpen').disabled=!items.length;document.getElementById('checkoutOpen').style.opacity=items.length?'1':'.55';}
-    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),2300)}
-    function setFilter(value){currentFilter=value;document.getElementById('marche').scrollIntoView({behavior:'smooth'});render()}
-    filterBox.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b)setFilter(b.dataset.filter)});
-    document.getElementById('categoryTiles').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)setFilter(b.dataset.category)});
-    productGrid.addEventListener('click',e=>{const fav=e.target.closest('[data-fav]');if(fav){const id=Number(fav.dataset.fav);favorites.has(id)?favorites.delete(id):favorites.add(id);writeStore('maplenou-favorites',[...favorites]);render();}});
-    filterBox.addEventListener('change',()=>{});
-    sortSelect.addEventListener('change',()=>{sort=sortSelect.value;render()});
-    document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=searchInput.value.trim();currentFilter='Tous';render();document.getElementById('marche').scrollIntoView({behavior:'smooth'});});
-    searchInput.addEventListener('input',()=>{if(searchInput.value===''){query='';render()}});
-    searchInput.addEventListener('focus',()=>document.getElementById('searchForm').classList.add('active'));
-    searchInput.addEventListener('blur',()=>{if(!searchInput.value)document.getElementById('searchForm').classList.remove('active')});
-    const drawer=document.getElementById('cartDrawer'),overlay=document.getElementById('overlay');
-    function openCart(){drawer.classList.add('open');overlay.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-    function closeCart(){drawer.classList.remove('open');overlay.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-    document.getElementById('cartOpen').addEventListener('click',openCart);document.getElementById('cartClose').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
-    document.getElementById('cartLines').addEventListener('click',e=>{const b=e.target.closest('[data-qty]');if(!b)return;const id=b.dataset.qty,item=products.find(p=>String(p.id)===id);if(!item)return;const next=Number(cart[id]||0)+Number(b.dataset.step);if(next>Number(item.stock)){showToast('Le stock disponible est atteint.');return;}if(next<=0)delete cart[id];else cart[id]=next;writeStore('maplenou-cart',cart);renderCart();});
-
-    document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.close).close()));
-
-
-
-    document.getElementById('menuToggle').addEventListener('click',e=>{const nav=document.getElementById('mainNav');const isOpen=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(isOpen));});
-    document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mainNav').classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false')}));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeCart()});render();renderCart();
-  </script>
-  <script src="buyer-account.js?v=1"></script>
-  <script src="commerce-ui.js?v=1"></script>
-  <script src="marketplace.js?v=local-market-20261211"></script>
-</body>
+      <div class="cart-lines" id="cartLines"></div>
+      <div class="cart-total">
+        <div class="total-row">
+          <span>Total indicatif</span>
+          <span id="cartTotal">0 FCFA</span>
+        </div>
+        <div class="cart-extra">
+          <button class="report-link" id="cartChat" disabled type="button">Discuter avec la boutique</button>
+          <button class="report-link" id="cartHistory" type="button">Mes tickets et discussions</button>
+        </div>
+        <button class="btn" id="checkoutOpen" disabled type="button">Continuer ma commande</button>
+        <small>Un panier et un ticket par boutique.</small>
+      </div>
+    </dialog>
+    <dialog id="checkoutDialog">
+      <div class="modal-head">
+        <h2>Finaliser la commande</h2>
+        <button class="close" data-close="checkoutDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="checkoutForm">
+        <div class="field">
+          <label for="buyerName">Votre nom</label>
+          <input id="buyerName" name="name" required="" autocomplete="name" placeholder="Ex. Akouvi Afi">
+        </div>
+        <div class="field">
+          <label for="buyerPhone">Téléphone</label>
+          <input id="buyerPhone" name="phone" required="" inputmode="tel" autocomplete="tel" placeholder="Ex. 90 00 00 00">
+        </div>
+        <div class="field">
+          <label for="buyerArea">Ville / quartier</label>
+          <input id="buyerArea" name="area" required="" placeholder="Ex. Lomé, Agoè">
+        </div>
+        <div class="field">
+          <label for="receiveMode">Mode de réception souhaité</label>
+          <select id="receiveMode" name="mode">
+            <option>À convenir avec le vendeur</option>
+            <option>Retrait</option>
+            <option>Livraison (à confirmer)</option>
+          </select>
+        </div>
+        <p class="form-note">Choisissez la réception et le paiement simulé pour obtenir votre ticket. Aucun débit réel.</p>
+        <p class="customer-checkout-note">Commande possible sans compte. Le ticket et les messages restent enregistrés sur cet appareil.</p>
+        <div class="field">
+          <label for="paymentMode">Mode de paiement (simulation uniquement)</label>
+          <select id="paymentMode" name="payment">
+            <option value="Mixx by Yas">Mixx by Yas — simulation</option>
+            <option value="Flooz">Flooz — simulation</option>
+            <option value="Paiement à la livraison">Paiement à la livraison</option>
+          </select>
+          <small>Aucun paiement réel ni débit ne sera effectué.</small>
+        </div>
+        <button type="button" class="mini-action secondary" id="checkoutChat">Discuter avec la boutique</button>
+        <button class="btn" type="submit">Valider et obtenir mon ticket</button>
+      </form>
+      <div id="orderSuccess" class="success" hidden=""></div>
+    </dialog>
+    <dialog id="sellerDialog">
+      <div class="modal-head">
+        <h2>Présenter ma boutique</h2>
+        <button class="close" data-close="sellerDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="sellerForm">
+        <div class="field">
+          <label for="shopName">Nom de l’activité</label>
+          <input id="shopName" name="shop" required="" placeholder="Le nom de votre atelier ou exploitation">
+        </div>
+        <div class="field">
+          <label for="sellerName">Votre nom</label>
+          <input id="sellerName" name="name" required="" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="sellerPhone">Téléphone de contact</label>
+          <input id="sellerPhone" name="phone" inputmode="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="sellerLocality">Ville / localité du vendeur</label>
+          <input id="sellerLocality" name="locality" maxlength="60" placeholder="Ex. Lomé, Kpalimé, Kara">
+          <small>Cette localité aidera les acheteurs à repérer votre activité.</small>
+        </div>
+        <div class="field">
+          <label for="sellerPassword">Mot de passe vendeur (8 caractères minimum)</label>
+          <input id="sellerPassword" name="password" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
+        </div>
+        <div class="field">
+          <label for="sellerPasswordConfirm">Confirmer le mot de passe</label>
+          <input id="sellerPasswordConfirm" name="passwordConfirm" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
+        </div>
+        <div class="field">
+          <label for="sellerEmail">Adresse e-mail</label>
+          <input id="sellerEmail" name="email" type="email" autocomplete="email">
+          <small>Renseignez un e-mail ou un téléphone. Le téléphone permet à l’acheteur de vous joindre depuis son ticket, après la commande simulée.</small>
+        </div>
+        <div class="field">
+          <label for="sellerCategory">Votre univers</label>
+          <select id="sellerCategory" name="category">
+            <option>Alimentation</option>
+            <option>Beauté &amp; soin</option>
+            <option>Mode &amp; textile</option>
+            <option>Maison &amp; artisanat</option>
+            <option>Boissons</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sellerStory">Parlez-nous de votre savoir-faire</label>
+          <textarea id="sellerStory" name="story" placeholder="Quelques lignes sur vos produits et votre activité"></textarea>
+        </div>
+        <div class="field">
+          <label for="sellerCfe">Numéro CFE / Carte Unique de Création d’Entreprise</label>
+          <input id="sellerCfe" name="cfeNumber" maxlength="80" autocomplete="off" placeholder="À renseigner pour la certification">
+        </div>
+        <div class="field">
+          <label for="sellerNif">Numéro d’Identification Fiscale (NIF)</label>
+          <input id="sellerNif" name="nif" maxlength="80" autocomplete="off" placeholder="À renseigner pour la certification">
+        </div>
+        <div class="field">
+          <label for="sellerAtn">Référence certificat qualité / norme ATN (facultatif)</label>
+          <input id="sellerAtn" name="atnCert" maxlength="100" autocomplete="off" placeholder="Référence ou numéro du certificat">
+        </div>
+        <label class="consent-line">
+          <input type="checkbox" name="formalizationHelp" value="yes" style="width:auto"> Je souhaite être orienté vers les démarches de formalisation.</label>
+        <div class="kyc-links">
+          <div class="kyc-links">
+            <a href="https://service-public.gouv.tg/service/62197bd433c0179346497cd0/creation-dissolution/creer-une-entreprise-personne-physique-entreprise-individuelle" target="_blank" rel="noopener">Formaliser une entreprise individuelle (CFE)</a> · <a href="https://service-public.gouv.tg/service/62197bd433c0179346497ce2/creation-dissolution/creer-une-societe" target="_blank" rel="noopener">Créer une société (CFE)</a>
+            <br>
+            <a href="https://togotax.otr.tg/" target="_blank" rel="noopener">Portail NIF de l’OTR</a> · <a href="https://www.iso.org/member/2143.html" target="_blank" rel="noopener">Informations sur l’ATN</a>
+          </div>
+        </div>
+        <p class="kyc-note">Maquette pédagogique : n’utilisez pas de vrais numéros CFE/NIF. Ces champs ne sont pas vérifiés auprès des organismes et seront enregistrés localement dans ce navigateur.</p>
+        <p class="form-note">Inscription de démonstration : profil et accès enregistrés uniquement dans ce navigateur ; aucune authentification serveur n’est assurée.</p>
+        <button class="btn" type="submit">Créer mon profil vendeur</button>
+      </form>
+      <div id="sellerSuccess" class="success" hidden=""></div>
+    </dialog>
+    <dialog class="market-modal" id="shopDialog" aria-labelledby="shopTitle">
+      <div class="modal-head">
+        <h2 id="shopTitle">Boutique</h2>
+        <button type="button" class="close" data-close="shopDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="shopBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="itemDialog" aria-labelledby="itemTitle">
+      <div class="modal-head">
+        <h2 id="itemTitle">Fiche produit</h2>
+        <button type="button" class="close" data-close="itemDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="itemBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="ticketDialog" aria-labelledby="ticketTitle">
+      <div class="modal-head">
+        <h2 id="ticketTitle">Ticket Maplenou</h2>
+        <button type="button" class="close" data-close="ticketDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="ticketBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="ticketsDialog" aria-labelledby="ticketsTitle">
+      <div class="modal-head">
+        <h2 id="ticketsTitle">Mes tickets et discussions</h2>
+        <button type="button" class="close" data-close="ticketsDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="ticketsBody"></div>
+    </dialog>
+    <dialog class="market-modal" id="switchDialog" aria-labelledby="switchTitle">
+      <div class="modal-head">
+        <h2 id="switchTitle">Changer de boutique ?</h2>
+        <button type="button" class="close" data-close="switchDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="switchText"></p>
+        <div id="switchChoices"></div>
+        <button type="button" class="mini-action secondary" data-close="switchDialog">Garder le panier actuel</button>
+      </div>
+    </dialog>
+    <dialog class="market-modal" id="chatDialog" aria-labelledby="chatTitle">
+      <div class="modal-head">
+        <h2 id="chatTitle">Discussion</h2>
+        <button type="button" class="close" data-close="chatDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-note" id="chatContext"></p>
+        <div id="chatMessages" class="chat-log" role="log" aria-live="polite"></div>
+        <form id="chatForm" class="form">
+          <label for="chatMessage">Votre message</label>
+          <textarea id="chatMessage" required="" maxlength="1000" rows="2"></textarea>
+          <button class="btn" type="submit">Envoyer dans la démo</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="market-modal" id="demoAdminDialog" aria-labelledby="demoAdminTitle">
+      <div class="modal-head">
+        <h2 id="demoAdminTitle">Administration de démonstration</h2>
+        <button type="button" class="close" data-close="demoAdminDialog" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Simulation dans ce navigateur. En production, l’authentification et le contrôle des rôles doivent être assurés côté serveur.</p>
+        <form class="form" id="demoAdminForm">
+          <p>Accès démo : <b>admin / admin</b>
+          </p>
+          <label class="field">Identifiant<input name="login" required="" autocomplete="off">
+          </label>
+          <label class="field">Mot de passe<input name="password" type="password" required="" autocomplete="off" maxlength="256">
+          </label>
+          <p id="demoAdminError" role="status"></p>
+          <button class="btn">Ouvrir la modération locale</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="productDialog">
+      <div class="modal-head">
+        <h2>Ajouter un produit</h2>
+        <button class="close" data-close="productDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="productForm">
+        <div class="field">
+          <label for="productName">Nom du produit</label>
+          <input id="productName" name="name" required="" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="productCategory">Catégorie</label>
+          <select id="productCategory" name="category" required="">
+            <option>Alimentation</option>
+            <option>Beauté &amp; soin</option>
+            <option>Mode &amp; textile</option>
+            <option>Maison &amp; artisanat</option>
+            <option>Boissons</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productPrice">Prix en FCFA</label>
+          <input id="productPrice" name="price" type="number" min="1" required="">
+        </div>
+        <div class="field">
+          <label for="productPlace">Ville / localité</label>
+          <input id="productPlace" name="place" required="" maxlength="60">
+          <small>Ville / localité ; exemples : Lomé, Kpalimé, Atakpamé, Sokodé, Kara, Dapaong.</small>
+        </div>
+        <div class="field">
+          <label for="productRegion">Région économique</label>
+          <select id="productRegion" name="region" required="">
+            <option value="">Choisir une région</option>
+            <option>Maritime</option>
+            <option>Plateaux</option>
+            <option>Centrale</option>
+            <option>Kara</option>
+            <option>Savanes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productOrigin">Origine / matière première locale</label>
+          <input id="productOrigin" name="origin" required="" maxlength="160" placeholder="Ex. manioc d’Agou, karité local">
+        </div>
+        <div class="field">
+          <label for="productProducer">Producteur / coopérative</label>
+          <input id="productProducer" name="producer" required="" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="productStock">Stock disponible (unités)</label>
+          <input id="productStock" name="stock" type="number" min="0" value="1" required="">
+        </div>
+        <div class="field">
+          <label for="productDesc">Description</label>
+          <textarea id="productDesc" name="desc" required="" maxlength="500"></textarea>
+        </div>
+        <div class="field">
+          <label for="productImage">Photo du produit</label>
+          <input id="productImage" name="image" type="file" accept="image/*">
+          <small>Image compressée pour la démonstration dans ce navigateur.</small>
+        </div>
+        <p class="form-note">Chaque vendeur gratuit peut soumettre 3 fiches par jour. Les fiches restent en attente jusqu’à la validation de l’administrateur.</p>
+        <button class="btn" type="submit">Soumettre à la modération</button>
+      </form>
+    </dialog>
+    <dialog id="sellerWorkspaceDialog">
+      <div class="modal-head">
+        <h2>Mon espace vendeur</h2>
+        <button class="close" data-close="sellerWorkspaceDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <div id="sellerWorkspaceBody"></div>
+    </dialog>
+    <dialog id="reportDialog">
+      <div class="modal-head">
+        <h2>Signaler une annonce</h2>
+        <button class="close" data-close="reportDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="reportForm">
+        <input type="hidden" name="productId">
+        <div class="field">
+          <label for="reportReason">Motif</label>
+          <select id="reportReason" name="reason">
+            <option>Informations trompeuses</option>
+            <option>Prix incohérent</option>
+            <option>Produit potentiellement interdit</option>
+            <option>Suspicion d’arnaque</option>
+            <option>Autre incohérence</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reportDetails">Détails (facultatif)</label>
+          <textarea id="reportDetails" name="details" maxlength="500"></textarea>
+        </div>
+        <p class="form-note">Le signalement sera visible dans l’espace de modération de cette maquette.</p>
+        <button class="btn" type="submit">Envoyer le signalement</button>
+      </form>
+    </dialog>
+    <dialog id="adminDialog">
+      <div class="modal-head">
+        <h2>Modération Maplenou</h2>
+        <button class="close" data-close="adminDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <div class="admin-content" id="adminContent"></div>
+    </dialog>
+    <dialog id="sellerLoginDialog" aria-labelledby="sellerLoginTitle">
+      <div class="modal-head">
+        <h2 id="sellerLoginTitle">Espace vendeur</h2>
+        <button class="close" data-close="sellerLoginDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <form class="form" id="sellerLoginForm">
+        <p class="form-note">Retrouvez votre profil avec l’e-mail ou le téléphone et le mot de passe créés à l’inscription. Les profils de cette maquette restent dans ce navigateur.</p>
+        <div class="field">
+          <label for="sellerLoginPhone">E-mail ou téléphone</label>
+          <input id="sellerLoginPhone" name="identifier" type="text" required="" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="sellerLoginPassword">Mot de passe</label>
+          <input id="sellerLoginPassword" name="password" type="password" required="" autocomplete="current-password" maxlength="256">
+        </div>
+        <p id="sellerLoginFeedback" class="form-note" aria-live="polite"></p>
+        <button class="btn" type="submit">Se connecter</button>
+        <button class="report-link" type="button" id="sellerFirstAccessOpen">Première connexion ou ancien profil</button>
+        <button class="report-link" type="button" id="sellerLoginRegister">Créer un compte vendeur</button>
+      </form>
+      <form class="form" id="sellerFirstAccessForm" hidden="">
+        <h3>Activer l’accès à un profil existant</h3>
+        <p class="prototype-note">Cette option associe un mot de passe au profil déjà enregistré sur cet appareil. Elle ne vérifie pas l’identité auprès d’un serveur.</p>
+        <div class="field">
+          <label for="sellerFirstPhone">Téléphone du profil existant</label>
+          <input id="sellerFirstPhone" name="phone" type="tel" required="" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="sellerFirstPassword">Nouveau mot de passe (8 caractères minimum)</label>
+          <input id="sellerFirstPassword" name="password" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
+        </div>
+        <div class="field">
+          <label for="sellerFirstConfirm">Confirmer le mot de passe</label>
+          <input id="sellerFirstConfirm" name="passwordConfirm" type="password" required="" minlength="8" autocomplete="new-password" maxlength="256">
+        </div>
+        <p id="sellerFirstFeedback" class="form-note" aria-live="polite"></p>
+        <button class="btn" type="submit">Enregistrer mon accès vendeur</button>
+        <button class="report-link" type="button" id="sellerBackToLogin">Retour à la connexion</button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
+      <div class="modal-head">
+        <h2 id="termsTitle">Conditions d’utilisation et de vente — projet</h2>
+        <button class="close" data-legal-close="termsDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Projet pédagogique : brouillon à faire valider juridiquement et à compléter avant une activité réelle.</p>
+      <h3>1. Rôle de Maplenou</h3>
+      <p>Maplenou met en relation acheteurs et vendeurs. Chaque vendeur reste responsable de son identité, de l’exactitude des annonces, de la disponibilité, des prix, de la conformité et de la livraison. Un badge Maplenou ne vaut pas certification délivrée par une autorité publique.</p>
+      <h3>2. Commandes et paiement</h3>
+      <p>Le panier prépare une demande de commande. Disponibilité, retrait ou livraison et paiement sont à confirmer avec le vendeur. Mixx by Yas, Flooz et paiement à la livraison sont ici simulés : aucune transaction réelle n’a lieu.</p>
+      <h3>3. Informations à compléter</h3>
+      <p>Avant mise en service, renseigner l’identité juridique de l’éditeur, son adresse et contacts, les modalités de réclamation, frais, livraison, retour et remboursement, ainsi que les obligations applicables aux vendeurs. Référence de travail : loi togolaise n° 2017-007 du 22 juin 2017 relative aux transactions électroniques.</p>
+      <p>
+        <a href="https://jo.gouv.tg/sites/default/files/JO/JOS_07_07_2017-62E%20ANNEE%20N%C2%B021%20QUARTO.pdf#page=16" target="_blank" rel="noopener">Journal officiel — loi n° 2017-007</a>
+      </p>
+    </dialog>
+    <dialog class="legal-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+      <div class="modal-head">
+        <h2 id="privacyTitle">Politique de confidentialité — maquette</h2>
+        <button class="close" data-legal-close="privacyDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Brouillon pédagogique : l’éditeur et le responsable de traitement doivent être identifiés ; validation IPDCP/juridique à effectuer avant collecte réelle.</p>
+      <h3>Données et stockage</h3>
+      <p>La démonstration peut conserver dans le navigateur les comptes acheteurs et vendeurs, les mots de passe sous forme hachée et salée, les discussions et tickets simulés, les compteurs de vues, références CFE/NIF/ATN saisies, annonces, stock, commandes, favoris et signalements. Ces informations restent dans le stockage local de ce navigateur et ne sont pas synchronisées entre visiteurs.</p>
+      <h3>Commandes et choix</h3>
+      <p>Les coordonnées et le récapitulatif d’achat ne sont transmis au vendeur que lorsque l’acheteur choisit d’ouvrir WhatsApp ou d’appeler. Les paiements affichés sont simulés. N’entrez pas de vrais identifiants, documents ou données sensibles dans la maquette.</p>
+      <h3>Effacement et droits</h3>
+      <p>Le bouton « Mode démonstration · Réinitialiser » efface les données Maplenou du navigateur. Avant exploitation réelle, préciser les finalités, base juridique, destinataires, conservation, sécurité, contact et modalités d’exercice des droits auprès de l’IPDCP.</p>
+      <p>Référence : loi n° 2019-014 du 29 octobre 2019 relative à la protection des données à caractère personnel.</p>
+      <p>
+        <a href="https://jo.gouv.tg/sites/default/files/JO/JOS_29_10_2019-64E%20ANNEE%20N%C2%B026%20TER.pdf#page=1" target="_blank" rel="noopener">Journal officiel — loi n° 2019-014</a> · <a href="https://ipdcp.tg/" target="_blank" rel="noopener">IPDCP</a>
+      </p>
+    </dialog>
+    <dialog class="legal-dialog" id="noticeDialog" aria-labelledby="noticeTitle">
+      <div class="modal-head">
+        <h2 id="noticeTitle">Mentions légales — projet pédagogique</h2>
+        <button class="close" data-policy-close="noticeDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Brouillon à compléter et à faire valider avant une mise en service réelle.</p>
+      <h3>Éditeur du service</h3>
+      <p>Maplenou est une maquette universitaire consacrée à la promotion des produits locaux au Togo. Le nom légal de l’éditeur, son adresse, ses contacts et son numéro d’immatriculation ne sont pas renseignés dans cette démonstration et devront être ajoutés avant toute exploitation.</p>
+      <h3>Hébergement et responsabilité</h3>
+      <p>Les coordonnées de l’hébergeur, les modalités de modération, de réclamation et de retrait d’annonce devront être précisées avant publication commerciale. Les annonces et vendeurs du catalogue de démonstration sont fictifs.</p>
+      <p>Les CGU/CGV et la politique de confidentialité sont des projets de travail, pas des avis juridiques ni une attestation de conformité.</p>
+    </dialog>
+    <dialog class="legal-dialog" id="criteriaDialog" aria-labelledby="criteriaTitle">
+      <div class="modal-head">
+        <h2 id="criteriaTitle">Critères de vérification des vendeurs</h2>
+        <button class="close" data-policy-close="criteriaDialog" aria-label="Fermer" type="button">×</button>
+      </div>
+      <p class="kyc-note">Contrôle manuel simulé par l’administrateur : aucun registre public n’est interrogé automatiquement.</p>
+      <h3>Vendeur</h3>
+      <ul>
+        <li>Identité et coordonnées cohérentes, avec confirmation du contact.</li>
+        <li>Numéros CFE et NIF déclarés, à contrôler auprès des organismes compétents avant une vraie certification.</li>
+        <li>Activité, localité et origine locale décrites de façon cohérente ; signalements examinés par l’administrateur.</li>
+      </ul>
+      <h3>Produit et qualité</h3>
+      <ul>
+        <li>Origine et matière première précisées, avec producteur ou coopérative identifiés.</li>
+        <li>Disponibilité et description conformes à l’annonce.</li>
+        <li>Référence de certificat ATN ou pièces sanitaires examinées lorsqu’elles s’appliquent ; une saisie déclarative n’est pas une validation.</li>
+      </ul>
+      <p>Les badges « Vendeur vérifié » et « Made in Togo » sont des repères de la maquette. Ils ne remplacent ni une certification officielle, ni une autorisation sanitaire ou commerciale.</p>
+      <p>
+        <a href="https://service-public.gouv.tg/" target="_blank" rel="noopener">Démarches CFE sur service-public.gouv.tg</a> · <a href="https://togotax.otr.tg/" target="_blank" rel="noopener">Portail NIF de l’OTR</a>
+      </p>
+    </dialog>
+    <dialog id="customerAccountDialog" class="customer-account-dialog" aria-labelledby="customerAccountTitle">
+      <div class="modal-head">
+        <h2 id="customerAccountTitle">Mon compte client</h2>
+        <button class="close" type="button" data-customer-close="" aria-label="Fermer">×</button>
+      </div>
+      <div class="customer-account-body" id="customerAccountBody"></div>
+    </dialog>
+    <dialog id="accountHubDialog" class="account-hub-dialog" aria-labelledby="accountHubTitle">
+      <div class="modal-head">
+        <h2 id="accountHubTitle">Mon compte Maplenou</h2>
+        <button class="close" type="button" data-account-close="" aria-label="Fermer">×</button>
+      </div>
+      <div class="account-hub-body">
+        <p class="account-hub-intro">Un seul accès pour retrouver vos achats ou gérer votre activité sur le marché local.</p>
+        <div class="account-role-grid">
+          <button type="button" class="account-role-card" id="accountBuyerOpen">
+            <span class="account-role-icon">♡</span>
+            <span>
+              <strong>Espace acheteur</strong>
+              <small>Se connecter, créer un compte ou retrouver ses tickets</small>
+            </span>
+            <b aria-hidden="true">→</b>
+          </button>
+          <button type="button" class="account-role-card" id="accountSellerOpen">
+            <span class="account-role-icon">▣</span>
+            <span>
+              <strong>Espace vendeur</strong>
+              <small>Connexion et gestion de vos annonces</small>
+            </span>
+            <b aria-hidden="true">→</b>
+          </button>
+        </div>
+        <div class="account-social">
+          <div class="account-divider">
+            <span>ou continuer avec</span>
+          </div>
+          <div class="account-social-grid">
+            <button type="button" class="social-option" disabled aria-describedby="socialSetupNote">
+              <span class="google-mark" aria-hidden="true">G</span>
+              <span>Continuer avec Google</span>
+              <small>À configurer</small>
+            </button>
+            <button type="button" class="social-option" disabled aria-describedby="socialSetupNote">
+              <span class="facebook-mark" aria-hidden="true">f</span>
+              <span>Continuer avec Facebook</span>
+              <small>À configurer</small>
+            </button>
+          </div>
+          <p id="socialSetupNote" class="account-setup-note">Une future version partagée utilisera Supabase pour les comptes et les données, avec contrôle des rôles côté serveur. Les accès sociaux sont prévus pour cette version.</p>
+        </div>
+        <div class="account-hub-foot">
+          <span>Vous pouvez acheter sans créer de compte.</span>
+          <button type="button" class="report-link" data-account-guest="">Continuer sans compte</button>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>

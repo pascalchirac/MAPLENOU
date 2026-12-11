@@ -1,4 +1,6 @@
-function mountBuyerAccount({read, write, salt, hash, matches, validPhone, money, onChange, orders}) {
+import {esc} from './ui.js';
+import {saveAll,transact} from './state.js';
+export function mountBuyerAccount({read, write, salt, hash, matches, validPhone, money, onChange, orders}) {
   const sessionKey = 'maplenou-customer-session-v2';
   const oldKey = 'maplenou-customer-profile-v1';
   const accountKey = 'maplenou-buyers-v2';
@@ -74,17 +76,24 @@ function mountBuyerAccount({read, write, salt, hash, matches, validPhone, money,
             account.passwordSalt=salt();account.passwordHash=await hash(f.customerPassword.value,account.passwordSalt);
             if (migrating) account.legacyEmail=old.email;
           }
+          const saved=await transact(()=>{
           const rows=accounts();
+          if(edit&&current()?.id!==account.id)return false;
           if(rows.some(row => row.id!==account.id && ((email && matches(row,email)) || (phone && matches(row,phone))))) return fail('Cet e-mail ou ce téléphone est déjà utilisé dans cet espace acheteur.');
           Object.assign(account,{name,email,phone,promotions:f.promotions.checked,newProducts:f.newProducts.checked});
-          if(!write(accountKey,[account,...rows.filter(row=>row.id!==account.id)])) return fail('Le navigateur ne peut pas enregistrer ce compte.');
+          const updates=[[accountKey,[account,...rows.filter(row=>row.id!==account.id)]],[sessionKey,account.id]];
+          if(migrating)updates.push([oldKey,null]);
+          if(!saveAll(updates)){fail('Le navigateur ne peut pas enregistrer ce compte.');return false;}
+          return true;
+          });
+          if(!saved)return;
+          onChange();render();return;
         }
         if (!write(sessionKey,account.id)) return fail('La session locale ne peut pas être ouverte.');
-        if(migrating) localStorage.removeItem(oldKey);
         onChange();render();
       } catch { fail('Le navigateur n’a pas pu enregistrer ou ouvrir cette session.'); }
       finally { submit.disabled=false; }
     };
   }
-  return {current,render};
+  return {current,render,refresh(){if(dialog.open && !body.querySelector("form"))render();}};
 }
